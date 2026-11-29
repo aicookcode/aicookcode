@@ -14,12 +14,13 @@ export const focusTopics = [
   {
     slug: 'ai-avatar', name: 'AI 数字人与配音',
     title: 'AI 数字人口播教程：照片、声音克隆与视频制作',
-    description: '按照片准备、短音频验证、声音克隆和口播视频的顺序，阅读 AI 数字人与 Qwen3-TTS、ZipVoice 本地配音实战。',
+    description: '从照片口播和本地配音入手，再用 Kaggle 免费 GPU 运行开源模型，搭建可断点续跑的数字人视频流程。',
     introduction: '想做第一条口播视频，先看照片数字人实战；需要持续换稿配音，再看本地声音克隆。先验证短样本的音色、读音与画面，再投入完整视频。',
     steps: [
       { id: 'ai-talking-avatar', goal: '用一张照片和短音频检查人物、声音与口型。' },
       { id: 'local-voice-cloning', goal: '按实测机器配置运行 Qwen3-TTS 与 ZipVoice。' },
-      { id: 'voice-clone-local-tool', goal: '了解 VoiceStudio 的模型、录音与转录选择。' },
+      { id: 'kaggle-gpu-talking-avatar', goal: '配置 Kaggle 免费 GPU，用开源模型生成数字人口播视频。' },
+      { id: 'open-avatar-studio', goal: '用 Kaggle 生成数字人口播视频，保存进度并在中断后续跑。' },
     ],
   },
   {

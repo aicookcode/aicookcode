@@ -73,7 +73,7 @@ test('priority tutorials retain crawlable links without the removed task module'
 test('curated topic hubs and member articles link to each other in static HTML', () => {
   for (const [slug, articles] of [
     ['workbuddy', ['workbuddy-5-settings', 'workbuddy-mini-program-development', 'workbuddy-mini-program-launch']],
-    ['ai-avatar', ['ai-talking-avatar', 'local-voice-cloning', 'voice-clone-local-tool']],
+    ['ai-avatar', ['ai-talking-avatar', 'local-voice-cloning', 'kaggle-gpu-talking-avatar', 'open-avatar-studio']],
     ['ui-assets', ['ui-assets-skill', 'website-clone-ai']],
   ]) {
     for (const listing of ['/topics/', '/topics/ai/']) {
@@ -93,7 +93,7 @@ test('technical articles keep their editorial titles and use separate search met
   assert.match(html, /"@type":\["BlogPosting","TechArticle"\]/);
   const sequence = html.match(/<nav class="reading-path"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.match(sequence, /href="\/articles\/ai-talking-avatar\/"/);
-  assert.match(sequence, /href="\/articles\/voice-clone-local-tool\/"/);
+  assert.match(sequence, /href="\/articles\/kaggle-gpu-talking-avatar\/">下一步：/);
   assert.match(page('/projects/'), /href="https:\/\/github\.com\/aicookcode\/local-tts-lab"/);
 });
 
