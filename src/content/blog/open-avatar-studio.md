@@ -379,21 +379,7 @@ Kaggle 是 Google 旗下的数据科学与机器学习平台。对于普通用�
   <figcaption>Kaggle 官网首页</figcaption>
 </figure>
 
-### Notebook、Datasets 和 Models
-
-| 名称 | 可以理解为 | 在本教程中的用途 |
-|---|---|---|
-| Notebook | 执行任务的工作台 | 导入项目代码、配置运行设备、生成视频 |
-| Datasets | 保存文件的文件夹 | 挂载人物照片、音频、文案、项目公开模型数据集，以及保存私有检查点 |
-| Models | 模型仓库 | 存放和引用模型及配套文件；本项目已将所需模型整理为公开 Datasets，无需另外上传到 Models |
-
-Notebook 的运行环境是临时的，重启或结束会话后，未持久化的文件可能丢失。因此，本教程把输入素材保存在私有数据集，通过 **Add Input** 挂载素材及模型，并使用后文的私有检查点机制保存生成进度。
-
-不需要从零编写 Python 代码：接下来的实战教程会提供现成的 Open Avatar Studio Notebook（`.ipynb` 文件），导入后按步骤配置即可。
-
-## 12. 实战教程：在 Kaggle 运行完整系统
-
-### 开始之前｜注册 Kaggle 账号与开通 GPU
+### 注册账号与验证手机号
 
 1. 打开 [Kaggle 官网](https://www.kaggle.com/)，注册或登录账号，按页面提示完成基本信息填写和账号验证。
 2. 进入账号的 **Settings**，找到 **Phone Verification**，按提示完成手机号验证。使用 GPU 前需要满足平台的账号验证要求。
@@ -408,7 +394,36 @@ Notebook 的运行环境是临时的，重启或结束会话后，未持久化�
 
 此前实测账号的 GPU 额度为每周 30 小时，实际可用额度、设备类型和使用限制以当前账号页面为准。GPU 会话运行期间会消耗额度，建议先准备素材和配置，确实需要推理时再启用 GPU；保存并检查成片后，及时停止不再使用的会话。关闭浏览器页面不等于停止任务。
 
-完成账号验证后，就可以开始准备素材。
+### Notebook、Datasets 和 Models
+
+完成注册和验证后，如何在 Kaggle 上运行 AI 模型呢？我们主要会用到 Notebook、Datasets 和 Models 这三部分。
+
+结合这次数字人视频制作，可以把它们理解为：**执行任务的工作台、保存素材的文件夹，以及存放模型的仓库。**
+
+| 名称 | 可以理解为 | 本次用来做什么 |
+|---|---|---|
+| Notebook | 执行任务的工作台 | 安装环境、读取素材、运行模型、生成视频 |
+| Datasets | 保存文件的文件夹 | 存放人物照片、配音和文案，也可以保存模型文件与任务进度 |
+| Models | 存放模型的仓库 | 存放和引用模型及其配套文件 |
+
+在 Kaggle 上执行任务，需要先创建一个 Notebook，再通过运行其中的 Python 代码完成具体操作。Notebook 里有代码执行区，也可以设置运行设备、挂载数据集和模型。
+
+不过，Notebook 的运行环境不适合长期存放素材和模型。会话重启或结束后，运行期间产生的临时文件可能丢失。
+
+因此，建议把需要反复使用的照片、配音和文案保存在 **Datasets** 中，模型及配套文件则可以保存在 **Models** 或 **Datasets** 中。需要使用时，在 Notebook 中通过 **Add Input** 添加相应资源，程序就能读取并使用。
+
+<figure class="article-figure">
+  <a href="/media/kaggle-gpu-talking-avatar/notebook-inputs.png" aria-label="查看原图：Notebook 的代码执行区与数据集、模型引用区">
+    <img src="/media/kaggle-gpu-talking-avatar/notebook-inputs.png" alt="Kaggle Notebook 的代码执行区与数据集、模型引用区" />
+  </a>
+  <figcaption>Notebook 的代码执行区与数据集、模型引用区</figcaption>
+</figure>
+
+在这套数字人视频生成流程中，我已经把所需模型整理成公开数据集，大家只需要添加这些数据集，不必再自行下载和上传模型。自己的照片、配音和文案可以保存在私有数据集中，生成进度也可以通过私有数据集保存，方便中断后继续运行。
+
+不懂 Python 也无需担心，我已经准备好了完整的 Open Avatar Studio Notebook（`.ipynb` 文件）。接下来，只需要将文件导入 Kaggle，添加所需模型和自己的素材，配置 GPU 后按步骤运行即可。
+
+## 12. 实战教程：在 Kaggle 运行完整系统
 
 ### 第一步｜准备并上传口播素材
 
