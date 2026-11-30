@@ -15,11 +15,13 @@ featuredOrder: 1
 
 <img class="article-cover" src="/media/open-avatar-studio/cover.jpg" alt="数字人视频，可复用流程。暖色窗光照在浅木桌面上，笔记本电脑正在播放身穿玫瑰色上衣的数字人口播视频。" width="1600" height="900" />
 
-[上一篇](/articles/kaggle-gpu-talking-avatar/)，我借助 Kaggle 提供的免费 GPU，用一张照片生成了一段数字人视频。
+用一张人物照片和一段口播音频，就能生成一段会说话的数字人视频。不过，运行开源视频生成模型通常需要 GPU，本地电脑配置不够怎么办？我在尝试制作数字人视频时，发现可以借助 Kaggle 提供的免费 GPU 额度，在云端运行这些模型。
 
-这次，我把上一篇的方法用到了一位视频博主的创作中。为了帮她优化制作流程，我在有限的 GPU 算力下继续调整生成效果，力求**让人物的口型更贴合语音、表情更自然，并将整个流程整合成一套可重复运行的系统**。
+后来，一位视频博主的创作需求让我开始思考：能不能把单次生成视频的实验，变成一套可以反复使用的制作流程？换一篇文案或一段音频，就能继续制作下一条视频，不必每次都重新配置环境。
 
-现在，这套系统已经能稳定出片。先来看一段她用这套流程制作的视频。原地址：https://weixin.qq.com/sph/A39yie7PY4
+为此，我在有限的 GPU 算力下不断调整模型和生成流程，让人物的口型更贴合语音、表情更自然，同时解决长视频生成过程中会话中断和进度恢复的问题。最终，我把这些环节整合成了 **Open Avatar Studio**。
+
+先来看一段她使用这套流程制作的视频。原地址：https://weixin.qq.com/sph/A39yie7PY4
 
 <figure class="article-demo">
   <video controls playsinline preload="none" width="940" height="1672" poster="/media/open-avatar-studio/video-poster.jpg" aria-label="Open Avatar Studio 数字人口播成片">
@@ -29,7 +31,7 @@ featuredOrder: 1
   <figcaption>Open Avatar Studio 数字人口播成片 · 1 分 08 秒</figcaption>
 </figure>
 
-接下来，我会介绍这套系统的搭建思路，以及从准备素材到导出成片的具体步骤。
+接下来，我会先介绍这套系统的技术路线和实测过程，再从 Kaggle 账号注册、GPU 配置开始，一步步讲解如何使用自己的素材生成并导出成片。即使没有独立显卡，也可以跟着教程尝试。
 
 ## 1. 数字人视频的难点与取舍
 
