@@ -23,7 +23,7 @@ const posts = topic
   : all.filter((post) => post.data.category === category!.name);
 const name = topic?.name ?? category!.name;
 const description = topic?.description ?? (category!.slug === 'ai'
-  ? '阅读 WorkBuddy 设置与微信小程序开发、AI 数字人口播、本地声音克隆和 AI 工作流教程，按截图、操作步骤与验收方法完成自己的项目。'
+  ? '阅读 WorkBuddy 微信小程序开发与上线、AI 数字人口播、本地声音克隆和 AI 工作流教程，按截图、操作步骤与验收方法完成自己的项目。'
   : category!.description);
 const title = topic?.title ?? (category!.slug === 'ai' ? 'AI 应用教程：WorkBuddy、数字人与开发实践' : category!.name);
 ---

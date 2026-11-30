@@ -2,11 +2,10 @@
 export const focusTopics = [
   {
     slug: 'workbuddy', name: 'WorkBuddy 使用教程',
-    title: 'WorkBuddy 教程：设置、微信小程序开发与上线',
-    description: '从自定义指令、记忆和技能设置开始，用 WorkBuddy 开发微信小程序，再完成真机测试、体验版与审核发布。',
-    introduction: '第一次使用先看设置；已经有小程序需求，可以直接进入开发篇。开发篇负责跑通模拟器，上线篇接着处理真机、体验权限与发布。',
+    title: 'WorkBuddy 教程：微信小程序开发与上线',
+    description: '用 WorkBuddy 开发微信小程序，再完成真机测试、体验版与审核发布。',
+    introduction: '开发篇从小程序需求出发，负责跑通模拟器；上线篇接着处理真机、体验权限与发布。',
     steps: [
-      { id: 'workbuddy-5-settings', goal: '先配置自定义指令、记忆、技能更新与备份。' },
       { id: 'workbuddy-mini-program-development', goal: '拆解需求、建立工作空间，导入微信开发者工具。' },
       { id: 'workbuddy-mini-program-launch', goal: '检查真机、体验版、上传和审核发布流程。' },
     ],

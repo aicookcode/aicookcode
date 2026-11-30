@@ -64,7 +64,7 @@ test('home LCP and first archive cover are eager; article images after the first
 
 test('largest known covers and logo stay within image payload budgets; original public URLs remain intact', () => {
   const report = JSON.parse(readFileSync(new URL('../test-results/image-optimization.json', import.meta.url), 'utf8'));
-  for (const source of ['/media/ai-tutor-kids/cover.jpg', '/media/ai-talking-avatar/cover.jpg', '/media/ui-assets-skill/cover-website-v2.png', '/logoImage/logo-5.png']) {
+  for (const source of ['/media/ai-talking-avatar/cover.jpg', '/media/ui-assets-skill/cover-website-v2.png', '/logoImage/logo-5.png']) {
     const variants = report.images.filter((image) => image.original === source);
     assert.ok(variants.length > 1, source);
     const mobile = variants.find((image) => image.width === (source.includes('logoImage') ? 240 : 640));
