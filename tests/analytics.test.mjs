@@ -13,7 +13,7 @@ const helper = ts.transpileModule(readFileSync(new URL('../src/lib/analytics.ts'
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 
-function browser({ host = 'aicookcode.com', search = '', storage = new Map(), brokenStorage = false, article = true } = {}) {
+function browser({ host = 'aicookcode.com', search = '', storage = new Map([['analytics-consent', 'true']]), brokenStorage = false, article = true } = {}) {
   const scripts = [];
   const documentListeners = new Map();
   const windowListeners = new Map();
@@ -85,7 +85,11 @@ test('GA4 initializes once on the production host and remains disabled on local 
   }
 });
 
-test('browser opt-out persists across visits and explicit opt-in restores tracking', () => {
+test('analytics defaults to off without explicit consent and opt-out persists across visits', () => {
+  assert.equal(browser({ storage: new Map() }).scripts.length, 0);
+  const optedIn = browser({ storage: new Map(), search: '?analytics=on' });
+  assert.equal(optedIn.scripts.length, 1);
+  assert.equal(browser({ storage: optedIn.storage }).scripts.length, 1);
   const disabled = browser({ search: '?analytics=off' });
   disabled.click('https://aicookcode.com/rss.xml');
   assert.equal(disabled.scripts.length, 0);

@@ -47,7 +47,8 @@ const siteSchema = {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <Analytics />
-    <AdSense />
+    {!noindex && <meta name="google-adsense-account" content="ca-pub-7406570589396554" />}
+    {type === 'article' && !noindex && import.meta.env.PUBLIC_ENABLE_ADSENSE === 'true' && <AdSense />}
     <title>{title}</title>
     <meta name="description" content={description} />
     <meta name="author" content={site.author} />

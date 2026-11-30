@@ -5,6 +5,7 @@ export const contentTracks = [
     description: '看实际样音、成片和失败记录，先判断工具是否适合自己的设备与任务。',
     href: '/topics/ai/',
     articles: [
+      { id: 'open-avatar-studio', label: 'Kaggle 免费 GPU 数字人：从素材到成片' },
       { id: 'ai-talking-avatar', label: '照片数字人口播：从失败路线到实际成片' },
       { id: 'local-voice-cloning', label: '普通笔记本本地配音：换稿后的样音对照' },
     ],

@@ -75,7 +75,6 @@ test('curated topic hubs and member articles link to each other in static HTML',
   for (const [slug, articles] of [
     ['workbuddy', ['workbuddy-mini-program-development', 'workbuddy-mini-program-launch']],
     ['ai-avatar', ['ai-talking-avatar', 'local-voice-cloning', 'open-avatar-studio']],
-    ['ui-assets', ['ui-assets-skill']],
   ]) {
     for (const listing of ['/topics/', '/topics/ai/']) {
       assert.ok(page(listing).includes(`href="/topics/${slug}/"`), listing);
@@ -167,4 +166,19 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
     assert.ok(!published.includes(path), path);
     assert.ok(!existsSync(new URL(path.slice(1) + 'index.html', root)), path);
   }
+});
+
+ test('verification remains available without advertising on non-content pages', () => {
+  for (const { path, html } of pages) {
+    assert.match(html, /name="google-adsense-account" content="ca-pub-7406570589396554"/, path);
+    if (!path.startsWith('/articles/') || path === '/articles/') assert.doesNotMatch(html, /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/, path);
+  }
+  assert.doesNotMatch(read('404.html'), /pagead2\.googlesyndication\.com\/pagead\/js\/adsbygoogle\.js/);
+  assert.match(read('ads.txt'), /pub-7406570589396554, DIRECT, f08c47fec0942fa0/);
+  assert.match(read('robots.txt'), /Sitemap: https:\/\/aicookcode\.com\/sitemap-index\.xml/);
+  assert.match(page('/privacy/'), /analytics=on/);
+  assert.match(page('/privacy/'), /analytics=off/);
+  assert.ok(!page('/topics/ui-assets/'));
+  assert.ok(read('_redirects').includes('/topics/ui-assets/ /articles/ui-assets-skill/ 301'));
+  assert.ok(read('_redirects').includes('/articles/kaggle-gpu-talking-avatar/ /articles/open-avatar-studio/ 301'));
 });

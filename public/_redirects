@@ -1,2 +1,6 @@
 # Keep the unused SVG path compatible; ICO and PNG are served directly.
 /favicon.svg /favicon.png 301
+
+# Consolidated tutorials and retired single-article topic.
+/articles/kaggle-gpu-talking-avatar/ /articles/open-avatar-studio/ 301
+/topics/ui-assets/ /articles/ui-assets-skill/ 301

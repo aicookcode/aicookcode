@@ -22,6 +22,9 @@
 /articles/
   Cache-Control: no-cache
 
+/articles/*
+  Cache-Control: no-cache
+
 /topics/
   Cache-Control: no-cache
 
@@ -32,4 +35,10 @@
   Cache-Control: no-cache
 
 /sitemap-*.xml
+  Cache-Control: no-cache
+
+/robots.txt
+  Cache-Control: no-cache
+
+/ads.txt
   Cache-Control: no-cache

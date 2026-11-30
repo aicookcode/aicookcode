@@ -15,14 +15,14 @@ const recentlyUpdatedPages = new Map([
   ['/topics/', contentCleanup],
   ['/topics/ai/', contentCleanup],
   ['/topics/workbuddy/', contentCleanup],
-  ['/topics/ai-avatar/', currentEditorialUpdate],
-  ['/topics/ui-assets/', currentEditorialUpdate],
+  ['/topics/ai-avatar/', contentCleanup],
   ['/topics/github/', contentCleanup],
   ['/articles/', contentCleanup],
   ['/topics/tools/', contentCleanup],
   ['/topics/web/', contentCleanup],
-  ['/privacy/', new Date('2026-10-26T00:00:00.000Z')],
-  ['/projects/', new Date('2026-11-21T00:00:00.000Z')],
+  ['/privacy/', contentCleanup],
+  ['/contact/', contentCleanup],
+  ['/projects/', contentCleanup],
 ]);
 const categoryPaths = new Map([
   ['AI 应用', '/topics/ai/'],

@@ -2,13 +2,20 @@
 <script is:inline>
   (() => {
     const preference = new URLSearchParams(location.search).get('analytics');
-    let disabled = preference === 'off';
+    if (location.hostname !== 'aicookcode.com') return;
+    let enabled = preference === 'on';
     try {
-      if (preference === 'off') localStorage.setItem('analytics-disabled', 'true');
-      if (preference === 'on') localStorage.removeItem('analytics-disabled');
-      disabled = localStorage.getItem('analytics-disabled') === 'true';
-    } catch { /* An explicit opt-out still works when browser storage is unavailable. */ }
-    if (location.hostname !== 'aicookcode.com' || disabled) return;
+      if (preference === 'off') {
+        localStorage.setItem('analytics-disabled', 'true');
+        localStorage.removeItem('analytics-consent');
+      }
+      if (preference === 'on') {
+        localStorage.removeItem('analytics-disabled');
+        localStorage.setItem('analytics-consent', 'true');
+      }
+      enabled = localStorage.getItem('analytics-consent') === 'true' && localStorage.getItem('analytics-disabled') !== 'true';
+    } catch { /* Do not infer consent when browser storage is unavailable. */ }
+    if (!enabled || preference === 'off') return;
 
     window.dataLayer = window.dataLayer || [];
     window.gtag = function () { window.dataLayer.push(arguments); };

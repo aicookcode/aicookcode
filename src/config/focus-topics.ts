@@ -21,13 +21,4 @@ export const focusTopics = [
       { id: 'open-avatar-studio', goal: '从 Kaggle 注册与 GPU 配置开始，生成数字人口播视频，保存进度并在中断后续跑。' },
     ],
   },
-  {
-    slug: 'ui-assets', name: 'UI 素材与页面还原',
-    title: 'UI 素材提取与页面还原：切图 Skill 实战',
-    description: '从 UI 设计稿提取背景、图标和装饰，检查素材质量并打包，为页面还原准备可复用的资源。',
-    introduction: '手里有设计图时，先识别并提取可复用素材，再检查切图效果、透明背景和资源完整性，为后续页面开发做好准备。',
-    steps: [
-      { id: 'ui-assets-skill', goal: '从设计稿识别、检查并打包背景和装饰素材。' },
-    ],
-  },
 ];

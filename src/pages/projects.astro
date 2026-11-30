@@ -8,13 +8,23 @@ const projects = [
   { name: 'GitHub CLI', repo: 'cli/cli', label: '开发者工具', description: '在终端里管理仓库、Issue 和 Pull Request，把常见的协作操作放进自己的工作流。', language: 'Go', color: 'blue', icon: GitFork, url: 'https://github.com/cli/cli', docs: 'https://cli.github.com/manual/' },
 ];
 ---
-<BaseLayout title="开源项目 · AICookCode" description="获取 AICookCode 的 Windows CPU 本地配音工具和实测记录，浏览 Astro、Hono、Pagefind 等第三方项目。"><div class="container archive-page"><header class="page-heading"><span class="eyebrow">THE OPEN SOURCE SHELF</span><h1>好工具，值得一起发现<span class="heading-dot">.</span></h1><p>从可复现的本站实测开始，也可以按需求浏览第三方工具。</p></header>
+<BaseLayout title="开源项目 · AICookCode" description="获取 AICookCode 的本地配音、数字人视频生成和 UI 素材提取项目，以及对应的实测教程。"><div class="container archive-page"><header class="page-heading"><span class="eyebrow">THE OPEN SOURCE SHELF</span><h1>好工具，值得一起发现<span class="heading-dot">.</span></h1><p>从可复现的本站实测开始，也可以按需求浏览第三方工具。</p></header>
   <section class="related-section" aria-labelledby="maintained-projects">
     <h2 id="maintained-projects">本站维护的项目</h2>
     <article class="project-card green">
       <h3><a href="https://github.com/aicookcode/local-tts-lab">local-tts-lab <ArrowUpRight size={17} /></a></h3>
       <p>在 Windows 上用 CPU 运行 Qwen3-TTS 与 ZipVoice，克隆参考录音并保存音色供后续配音使用。</p>
       <a class="text-link" href="/articles/local-voice-cloning/">看安装步骤与换稿样音 <ArrowUpRight size={17} /></a>
+    </article>
+    <article class="project-card green">
+      <h3><a href="https://github.com/aicookcode/local-creation-lab/blob/main/kaggle/open-avatar-studio.ipynb">Open Avatar Studio <ArrowUpRight size={17} /></a></h3>
+      <p>在 Kaggle 免费 GPU 额度内运行开源模型，使用人物照片、音频或文案生成数字人口播视频，并支持保存进度和断点续跑。</p>
+      <a class="text-link" href="/articles/open-avatar-studio/">查看实测成片与完整教程 <ArrowUpRight size={17} /></a>
+    </article>
+    <article class="project-card green">
+      <h3><a href="https://github.com/aicookcode/ui-assets-skill">ui-assets-skill <ArrowUpRight size={17} /></a></h3>
+      <p>从 UI 设计稿提取背景、图标及装饰素材，检查切图质量并打包，为页面开发准备资源。</p>
+      <a class="text-link" href="/articles/ui-assets-skill/">查看切图实测与安装步骤 <ArrowUpRight size={17} /></a>
     </article>
   </section>
   <section aria-labelledby="third-party-projects">
