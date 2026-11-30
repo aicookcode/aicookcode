@@ -34,7 +34,7 @@ export const featureModules = [
   },
   {
     title: '开源项目',
-    description: '整理正在使用、研究和推荐的开源工具。',
+    description: '分享本站开发与维护的开源项目及实战教程。',
     href: '/projects/',
     icon: 'project',
     status: 'live',

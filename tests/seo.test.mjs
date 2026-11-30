@@ -182,3 +182,10 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
   assert.ok(read('_redirects').includes('/topics/ui-assets/ /articles/ui-assets-skill/ 301'));
   assert.ok(read('_redirects').includes('/articles/kaggle-gpu-talking-avatar/ /articles/open-avatar-studio/ 301'));
 });
+
+ test('projects page lists only maintained projects with links to their tutorials', () => {
+  const html = page('/projects/');
+  for (const slug of ['open-avatar-studio', 'local-voice-cloning', 'ui-assets-skill']) assert.ok(html.includes(`href="/articles/${slug}/"`), slug);
+  for (const repo of ['withastro/astro', 'honojs/hono', 'Pagefind/pagefind', 'cli/cli']) assert.ok(!html.includes(`href="https://github.com/${repo}"`), repo);
+  assert.equal(elements(parse(html), (node) => attr(node, 'class')?.split(/\s+/).includes('owned-project-card')).length, 3);
+});
