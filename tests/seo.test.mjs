@@ -41,7 +41,7 @@ test('sitemap contains exactly the canonical public HTML pages and truthful prio
   const urls = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]);
   assert.equal(new Set(urls).size, urls.length);
   assert.deepEqual(new Set(urls), new Set(pages.map(({ path }) => site + path)));
-  for (const slug of ['ai-tutor-kids', 'agent-loop-guide']) {
+  for (const slug of ['agent-loop-guide']) {
     const entry = [...xml.matchAll(/<url>([\s\S]*?)<\/url>/g)].find((match) => match[1].includes(`/articles/${slug}/`))?.[1];
     assert.match(entry ?? '', /<lastmod>2026-10-27(?:T00:00:00\.000Z)?<\/lastmod>/);
     const html = page(`/articles/${slug}/`);
@@ -59,12 +59,12 @@ test('priority tutorials retain crawlable links without the removed task module'
     assert.doesNotMatch(html, /class="learning-path|从一个具体任务开始/, path);
   }
   for (const [path, slug] of [
-    ['/', 'ai-tutor-kids'], ['/', 'agent-loop-guide'],
-    ['/topics/github/', 'ai-tutor-kids'], ['/topics/ai/', 'agent-loop-guide'],
+    ['/', 'open-avatar-studio'], ['/', 'ui-assets-skill'], ['/', 'agent-loop-guide'],
+    ['/topics/github/', 'ui-assets-skill'], ['/topics/ai/', 'agent-loop-guide'],
   ]) {
     assert.match(page(path), new RegExp(`href="/articles/${slug}/"`), path);
   }
-  for (const slug of ['ai-tutor-kids', 'agent-loop-guide']) {
+  for (const slug of ['agent-loop-guide', 'ai-app-checklist']) {
     assert.match(page(`/articles/${slug}/`), /aria-label="推荐阅读顺序"/);
     assert.match(page(`/articles/${slug}/`), new RegExp(`data-article-id="${slug}"`));
   }
@@ -72,7 +72,7 @@ test('priority tutorials retain crawlable links without the removed task module'
 
 test('curated topic hubs and member articles link to each other in static HTML', () => {
   for (const [slug, articles] of [
-    ['workbuddy', ['workbuddy-5-settings', 'workbuddy-mini-program-development', 'workbuddy-mini-program-launch']],
+    ['workbuddy', ['workbuddy-mini-program-development', 'workbuddy-mini-program-launch']],
     ['ai-avatar', ['ai-talking-avatar', 'local-voice-cloning', 'kaggle-gpu-talking-avatar', 'open-avatar-studio']],
     ['ui-assets', ['ui-assets-skill', 'website-clone-ai']],
   ]) {
@@ -112,5 +112,25 @@ test('independent product entries appear in the about context without a global c
   for (const href of ['https://astroew.com/chart', 'https://validusaddr.aicook.de5.net/']) {
     assert.ok(page('/about/').includes(`href="${href}"`));
     for (const path of ['/', '/topics/', '/articles/ai-talking-avatar/']) assert.ok(!page(path).includes(`href="${href}"`), path);
+  }
+});
+
+// Ensure content cleanup is reflected in every published article surface.
+test('only the approved fifteen articles are published in routes, search, RSS and sitemap', () => {
+  const approved = ["agent-loop-guide","ai-app-checklist","ai-talking-avatar","astro-cloudflare","environment-variables","flight-price-deploy","kaggle-gpu-talking-avatar","local-voice-cloning","node-service-runtime","open-avatar-studio","ui-assets-skill","video-subtitle-ai","website-clone-ai","workbuddy-mini-program-development","workbuddy-mini-program-launch"].map((slug) => '/articles/' + slug + '/');
+  const retired = ["stanford-cs329z-ai-agents","datasource-api-collection","claude-feishu-integration","moneyprinterturbo","crawler-skills","social-reader-ai","voice-clone-local-tool","clipforge-ai-short-video","meeting-recorder-local","makefun-agent-bounty","workbuddy-5-settings","architecture-diagram-skill","ai-tutor-kids","ai-prompt-workflow"].map((slug) => '/articles/' + slug + '/');
+  assert.deepEqual(new Set(pages.map(({ path }) => path).filter((path) => path.startsWith('/articles/') && path !== '/articles/')), new Set(approved));
+  const search = JSON.parse(read('search-index.json'));
+  assert.deepEqual(new Set(search.map((item) => item.url)), new Set(approved));
+  const rss = read('rss.xml');
+  const sitemap = read('sitemap-0.xml');
+  for (const path of approved) {
+    assert.ok(rss.includes(site + path), path);
+    assert.ok(sitemap.includes(site + path), path);
+  }
+  for (const path of retired) {
+    assert.ok(!rss.includes(site + path), path);
+    assert.ok(!sitemap.includes(site + path), path);
+    assert.ok(!existsSync(new URL(path.slice(1) + 'index.html', root)), path);
   }
 });

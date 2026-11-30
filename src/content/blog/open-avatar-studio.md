@@ -8,6 +8,8 @@ category: "AI 应用"
 tags: ["Kaggle", "GPU", "AI数字人", "数字人口播", "Qwen3-TTS"]
 cover: "/media/open-avatar-studio/cover.jpg"
 coverAlt: "数字人视频，可复用流程。暖色窗光照在浅木桌面上，笔记本电脑正在播放身穿玫瑰色上衣的数字人口播视频。"
+featured: true
+featuredOrder: 1
 ---
 
 <img class="article-cover" src="/media/open-avatar-studio/cover.jpg" alt="数字人视频，可复用流程。暖色窗光照在浅木桌面上，笔记本电脑正在播放身穿玫瑰色上衣的数字人口播视频。" width="1600" height="900" />

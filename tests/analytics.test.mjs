@@ -25,7 +25,7 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map(), br
     constructor(href) { this.href = href; }
     closest() { return this; }
   }
-  const content = { dataset: { articleId: 'ai-tutor-kids' }, getBoundingClientRect: () => ({ top, height: 4000 }) };
+  const content = { dataset: { articleId: 'agent-loop-guide' }, getBoundingClientRect: () => ({ top, height: 4000 }) };
   const document = {
     visibilityState: 'visible',
     hasFocus: () => focused,
@@ -37,7 +37,7 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map(), br
   };
   const context = createContext({
     URL, URLSearchParams, Element, document, innerHeight: 800,
-    location: { hostname: host, origin: `https://${host}`, pathname: '/articles/ai-tutor-kids/', search },
+    location: { hostname: host, origin: `https://${host}`, pathname: '/articles/agent-loop-guide/', search },
     localStorage: {
       getItem: (key) => { if (brokenStorage) throw Error('storage blocked'); return storage.get(key) ?? null; },
       setItem: (key, value) => { if (brokenStorage) throw Error('storage blocked'); storage.set(key, value); },
@@ -102,7 +102,7 @@ test('effective reading requires both 60 active seconds and 75 percent of the ac
   earlyScroll.tick(1);
   assert.equal(earlyScroll.events().length, 1);
   assert.equal(earlyScroll.events()[0][1], 'article_read');
-  assert.equal(earlyScroll.events()[0][2].article_id, 'ai-tutor-kids');
+  assert.equal(earlyScroll.events()[0][2].article_id, 'agent-loop-guide');
   earlyScroll.tick(90); earlyScroll.reach();
   assert.equal(earlyScroll.events().length, 1);
   const stayedAtTop = browser();

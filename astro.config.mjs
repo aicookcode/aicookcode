@@ -8,15 +8,19 @@ import optimizeImages from './integrations/optimize-images.mjs';
 // Keep sitemap lastmod aligned with deliberate editorial updates, not every build.
 // Listing pages have their own editorial dates; articles use their frontmatter.
 const currentEditorialUpdate = new Date('2026-11-05T00:00:00.000Z');
+const contentCleanup = new Date('2026-11-30T00:00:00.000Z');
 const recentlyUpdatedPages = new Map([
-  ['/', currentEditorialUpdate],
+  ['/', contentCleanup],
   ['/about/', currentEditorialUpdate],
-  ['/topics/', currentEditorialUpdate],
-  ['/topics/ai/', currentEditorialUpdate],
-  ['/topics/workbuddy/', currentEditorialUpdate],
+  ['/topics/', contentCleanup],
+  ['/topics/ai/', contentCleanup],
+  ['/topics/workbuddy/', contentCleanup],
   ['/topics/ai-avatar/', currentEditorialUpdate],
   ['/topics/ui-assets/', currentEditorialUpdate],
-  ['/topics/github/', new Date('2026-10-26T00:00:00.000Z')],
+  ['/topics/github/', contentCleanup],
+  ['/articles/', contentCleanup],
+  ['/topics/tools/', contentCleanup],
+  ['/topics/web/', contentCleanup],
   ['/privacy/', new Date('2026-10-26T00:00:00.000Z')],
   ['/projects/', new Date('2026-11-21T00:00:00.000Z')],
 ]);

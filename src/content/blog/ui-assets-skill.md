@@ -7,7 +7,8 @@ category: "GitHub 实践"
 tags: ["UI 设计", "AI Skill", "前端", "切图"]
 cover: "/media/ui-assets-skill/cover-website-v2.png"
 coverAlt: "让 AI 帮你切图，UI 素材提取 Skill：从国风设计稿提取山水背景、折扇和书本的概念示意"
-featured: false
+featured: true
+featuredOrder: 2
 draft: false
 ---
 你有没有遇到过类似的问题？用 ChatGPT 生成了一套漂亮的设计稿，满心期待地交给 Agent 还原，结果页面做出来后，却总觉得差点意思。尤其是复杂的背景图和 Icon，Agent 往往会自由发挥：布局大致对了，设计稿里的视觉感觉却没了。

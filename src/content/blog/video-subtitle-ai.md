@@ -143,7 +143,7 @@ https://github.com/Huanshere/VideoLingo
 
 翻译模型能理解某种语言，不等于对应的识别、断句和 TTS 都支持该语言。把“原声转写 → 翻译 → 配音”分开试，每步通过再往后走，避免最终合成失败后重做全部流程。
 
-想为视频使用自己的声音，可参考 [本地克隆配音实践](/articles/local-voice-cloning/)；仅需要会议转写与摘要时，对照 [Meetily 本地会议流程](/articles/meeting-recorder-local/)。版本与配置入口参考 [VideoLingo 官方仓库](https://github.com/Huanshere/VideoLingo)。
+想为视频使用自己的声音，可参考 [本地克隆配音实践](/articles/local-voice-cloning/)。版本与配置入口参考 [VideoLingo 官方仓库](https://github.com/Huanshere/VideoLingo)。
 
 ## 适合谁
 
