@@ -75,7 +75,7 @@ test('curated topic hubs and member articles link to each other in static HTML',
   for (const [slug, articles] of [
     ['workbuddy', ['workbuddy-mini-program-development', 'workbuddy-mini-program-launch']],
     ['ai-avatar', ['ai-talking-avatar', 'local-voice-cloning', 'open-avatar-studio']],
-    ['ui-assets', ['ui-assets-skill', 'website-clone-ai']],
+    ['ui-assets', ['ui-assets-skill']],
   ]) {
     for (const listing of ['/topics/', '/topics/ai/']) {
       assert.ok(page(listing).includes(`href="/topics/${slug}/"`), listing);
@@ -153,7 +153,7 @@ test('homepage latest posts, archive and category listings share the same ordere
 
 test('article routes, archive, search, RSS and sitemap contain the same published URLs and exclude retired articles', () => {
   const published = cards(parse(page('/articles/'))).map((post) => articleUrl(post.id));
-  const retired = ["stanford-cs329z-ai-agents","datasource-api-collection","claude-feishu-integration","moneyprinterturbo","crawler-skills","social-reader-ai","voice-clone-local-tool","clipforge-ai-short-video","meeting-recorder-local","makefun-agent-bounty","workbuddy-5-settings","architecture-diagram-skill","ai-tutor-kids","ai-prompt-workflow","kaggle-gpu-talking-avatar"].map(articleUrl);
+  const retired = ["stanford-cs329z-ai-agents","datasource-api-collection","claude-feishu-integration","moneyprinterturbo","crawler-skills","social-reader-ai","voice-clone-local-tool","clipforge-ai-short-video","meeting-recorder-local","makefun-agent-bounty","workbuddy-5-settings","architecture-diagram-skill","ai-tutor-kids","ai-prompt-workflow","kaggle-gpu-talking-avatar","website-clone-ai"].map(articleUrl);
   assert.deepEqual(new Set(pages.map(({ path }) => path).filter((path) => path.startsWith('/articles/') && path !== '/articles/')), new Set(published));
   const search = JSON.parse(read('search-index.json'));
   assert.deepEqual(search.map((item) => item.url), published);

@@ -23,12 +23,11 @@ export const focusTopics = [
   },
   {
     slug: 'ui-assets', name: 'UI 素材与页面还原',
-    title: 'UI 素材提取与页面还原：切图 Skill 和网站复刻教程',
-    description: '从 UI 设计稿提取背景、图标和装饰，再用素材还原页面；结合 ui-assets-skill 实测与 Open Lovable 网站复刻验收流程。',
-    introduction: '手里有设计图时，先提取可复用素材；需要从公开网页搭建预览时，再看网站复刻流程。完成后逐项检查布局、资源、交互和后端功能。',
+    title: 'UI 素材提取与页面还原：切图 Skill 实战',
+    description: '从 UI 设计稿提取背景、图标和装饰，检查素材质量并打包，为页面还原准备可复用的资源。',
+    introduction: '手里有设计图时，先识别并提取可复用素材，再检查切图效果、透明背景和资源完整性，为后续页面开发做好准备。',
     steps: [
       { id: 'ui-assets-skill', goal: '从设计稿识别、检查并打包背景和装饰素材。' },
-      { id: 'website-clone-ai', goal: '生成 React 页面并检查资源、交互与功能边界。' },
     ],
   },
 ];
