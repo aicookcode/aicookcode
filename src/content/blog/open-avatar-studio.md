@@ -4,6 +4,7 @@ seoTitle: "Kaggle 免费 GPU 数字人教程：用照片和音频生成口播视
 technical: true
 description: "基于 Kaggle 免费 GPU 和开源模型，搭建一套可复用的数字人视频生成流程。包含成片演示、模型分工、素材配置和使用教程。"
 pubDate: 2026-11-28T06:06:18-05:00
+updatedDate: 2026-11-30
 category: "AI 应用"
 tags: ["Kaggle", "GPU", "AI数字人", "数字人口播", "Qwen3-TTS"]
 cover: "/media/open-avatar-studio/cover.jpg"
@@ -361,7 +362,43 @@ for i in range(done + 1, total_units + 1):
 
 ## 11. 实战教程：在 Kaggle 运行完整系统
 
-Kaggle 的注册和基本操作，可以参考[上一篇 Kaggle 免费 GPU 教程](/articles/kaggle-gpu-talking-avatar/)。
+### 开始之前｜认识 Kaggle、注册账号与开通 GPU
+
+Kaggle 是 Google 旗下的数据科学与机器学习平台。对于普通用户，可以把它理解为一台通过浏览器使用的云端电脑。它提供有额度限制的免费 GPU 资源，即使本地电脑没有独立显卡，也可以尝试运行对算力要求较高的开源 AI 模型。
+
+<figure class="article-figure">
+  <a href="/media/kaggle-gpu-talking-avatar/homepage.png" aria-label="查看原图：Kaggle 官网首页">
+    <img src="/media/kaggle-gpu-talking-avatar/homepage.png" alt="Kaggle 官网首页" />
+  </a>
+  <figcaption>Kaggle 官网首页</figcaption>
+</figure>
+
+**注册账号与验证手机号**
+
+1. 打开 [Kaggle 官网](https://www.kaggle.com/)，注册或登录账号，按页面提示完成基本信息填写和账号验证。
+2. 进入账号的 **Settings**，找到 **Phone Verification**，按提示完成手机号验证。使用 GPU 前需要满足平台的账号验证要求。
+3. 在账号设置中查看可用存储空间和 GPU 使用额度。如果没有看到 GPU 选项，先确认账号验证状态和剩余额度。
+
+<figure class="article-figure">
+  <a href="/media/kaggle-gpu-talking-avatar/gpu-quotas.png" aria-label="查看原图：Kaggle 账号设置中的 GPU 和存储额度">
+    <img src="/media/kaggle-gpu-talking-avatar/gpu-quotas.png" alt="Kaggle 账号设置中的 GPU 使用额度和存储空间" />
+  </a>
+  <figcaption>查看账号的 GPU 额度与存储空间</figcaption>
+</figure>
+
+此前实测账号的 GPU 额度为每周 30 小时，实际可用额度、设备类型和使用限制以当前账号页面为准。GPU 会话运行期间会消耗额度，建议先准备素材和配置，确实需要推理时再启用 GPU；保存并检查成片后，及时停止不再使用的会话。关闭浏览器页面不等于停止任务。
+
+**认识 Notebook、Datasets 和 Models**
+
+| 名称 | 可以理解为 | 在本教程中的用途 |
+|---|---|---|
+| Notebook | 执行任务的工作台 | 导入项目代码、配置运行设备、生成视频 |
+| Datasets | 保存文件的文件夹 | 挂载人物照片、音频、文案、项目公开模型数据集，以及保存私有检查点 |
+| Models | 模型仓库 | 存放和引用模型及配套文件；本项目已将所需模型整理为公开 Datasets，无需另外上传到 Models |
+
+Notebook 的运行环境是临时的，重启或结束会话后，未持久化的文件可能丢失。因此，本教程把输入素材保存在私有数据集，通过 **Add Input** 挂载素材及模型，并使用后文的私有检查点机制保存生成进度。
+
+不需要从零编写 Python 代码：第二步会提供现成的 Open Avatar Studio Notebook（`.ipynb` 文件），导入后按教程配置即可。完成账号验证后，就可以开始准备素材。
 
 ### 第一步｜准备并上传口播素材
 
