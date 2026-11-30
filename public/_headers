@@ -42,3 +42,10 @@
 
 /ads.txt
   Cache-Control: no-cache
+
+# Prevent duplicate indexing of Pages default and deployment aliases; custom domain is unaffected.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

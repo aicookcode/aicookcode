@@ -1,6 +1,6 @@
 # 发布到 GitHub 与 Cloudflare Pages
 
-本地项目目录：`C:\Users\Lenovo\Documents\ChatGPT\aicookcode`。
+当前仓库：[aicookcode/aicookcode](https://github.com/aicookcode/aicookcode)，生产分支 `main`。使用 npm 和唯一锁文件 `package-lock.json`。
 
 ## 1. 发布前检查
 
@@ -9,12 +9,11 @@
 npm ci
 npm run check
 npm run build
+npm test
 npm run preview
 ```
 
-确认文章、图片、站点介绍符合你的发布意图。修改 `src/config/site.ts` 中的作者和 GitHub 地址；当前 GitHub 地址为空，界面暂链接 GitHub 官网。
-
-本地初始化仓库不代表已经上传。当前交付不创建远端仓库，也不绑定 GitHub 账号。
+确认文章、图片、站点介绍符合发布意图。作者和 GitHub 地址已在 `src/config/site.ts` 中配置。已有生产仓库，无需重复创建。
 
 ## 2. 选择 GitHub 仓库
 
@@ -31,7 +30,7 @@ git add .
 git diff --staged --stat
 git commit -m "feat: launch AICookCode Astro blog"
 git remote add origin https://github.com/YOUR_ACCOUNT/aicookcode.git
-git push -u origin main --force # 强推合并
+git push -u origin main
 
 ```
 
@@ -68,7 +67,7 @@ Cloudflare 界面入口可能调整，以官方说明为准：https://developers
 
 `public/favicon.ico` 是由现有 PNG 转换的多尺寸图标（16、24、32、48、64、128、256 像素），HTML 标签页图标引用它，类型使用 `image/x-icon`。`public/favicon.png` 保留给结构化数据及历史请求使用，两个文件都直接返回 200。更新 PNG 后，应同步重新生成 ICO。
 
-`public/_redirects` 只把 `/favicon.svg` 以 HTTP 301 跳转到 `/favicon.png`，不重定向 `/favicon.ico`。该文件会复制到 `dist/_redirects`，由 Cloudflare Pages 在部署后执行。`npm run preview` 不执行 Pages 跳转规则，可使用 `wrangler pages dev dist` 验证。
+`public/_redirects` 将 `/favicon.svg` 跳转到 `/favicon.png`、旧 Kaggle 教程跳转到 Open Avatar Studio、旧 UI 素材专题跳转到对应文章。其余无替代内容的删除文章返回正常 404；不重定向 `/favicon.ico`。该文件会复制到 `dist/_redirects`，由 Cloudflare Pages 在部署后执行。`npm run preview` 不执行 Pages 跳转规则，可使用 `wrangler pages dev dist` 验证。
 
 ### `www` 重定向到根域名
 
@@ -219,7 +218,7 @@ https://aicookcode.com/about/
 
 ### 7.5 新文章的收录流程
 
-文章时间统一维护在 Markdown 的 frontmatter 中：`pubDate` 是原始发布时间，页面仍显示该日期；发生重要内容修改时填写真实的 `updatedDate`。文章结构化数据的 `dateModified` 和 sitemap 的 `lastmod` 均优先使用 `updatedDate`，未填写时使用 `pubDate`。页面不额外显示“最后更新于”。文章的 sitemap 时间自动读取，无需再在 `astro.config.mjs` 中重复登记；首页和列表页的重要改动仍在配置中单独记录固定时间，不随每次构建刷新。
+文章时间统一维护在 Markdown 的 frontmatter 中：`pubDate` 是原始发布时间，页面仍显示该日期；发生重要内容修改时填写真实的 `updatedDate`。文章结构化数据的 `dateModified` 和 sitemap 的 `lastmod` 均优先使用 `updatedDate`，未填写时使用 `pubDate`。存在 `updatedDate` 时，文章底部显示内容更新日期。文章的 sitemap 时间自动读取，无需再在 `astro.config.mjs` 中重复登记；首页和列表页的重要改动仍在配置中单独记录固定时间，不随每次构建刷新。
 
 1. 在 `src/content/blog/` 复制或新建 Markdown 文件。
 2. 修改文件名 slug、`title`、`description`、`pubDate`、封面、标签和正文。
@@ -300,3 +299,9 @@ Node.js version: 22.12.0
 - **未来日期文章未出现：**静态构建时会过滤未来文章，发布日期到达后触发重新构建。
 - **自定义 404：**项目输出 `404.html`，Cloudflare Pages 据此使用正常 404 行为，而非 SPA 回退。
 - **免费范围：**静态托管可以使用免费计划；配额查看 https://developers.cloudflare.com/pages/platform/limits/ 。域名续费、未来模型调用等属于独立费用。
+
+## 9. 预览域名与广告配置
+
+`public/_headers` 对 Pages 默认域名和分支/部署预览域名设置 `X-Robots-Tag: noindex`，正式域名仍允许抓取与索引。参考 [Cloudflare Headers](https://developers.cloudflare.com/pages/configuration/headers/)；部署后可手动查看不同域名的响应头，旧部署不会被本次提交追溯更新。
+
+广告脚本默认不启用，保留 AdSense 验证 Meta 和 ads.txt。待审核通过并完成适用地区 CMP 配置后，再考虑设置 `PUBLIC_ENABLE_ADSENSE=true` 并重新构建。GA4 默认关闭，访客通过隐私页主动开启。Cookie 授权交互和生产环境自动化验收均暂缓。

@@ -189,3 +189,10 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
   for (const repo of ['withastro/astro', 'honojs/hono', 'Pagefind/pagefind', 'cli/cli']) assert.ok(!html.includes(`href="https://github.com/${repo}"`), repo);
   assert.equal(elements(parse(html), (node) => attr(node, 'class')?.split(/\s+/).includes('owned-project-card')).length, 3);
 });
+
+ test('Pages aliases are noindex without blocking the canonical host', () => {
+  const headers = read('_headers');
+  assert.ok(headers.includes('https://:project.pages.dev/*\n  X-Robots-Tag: noindex'));
+  assert.ok(headers.includes('https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex'));
+  assert.doesNotMatch(headers, /https:\/\/aicookcode\.com\/\*\s+X-Robots-Tag:\s*noindex/);
+});

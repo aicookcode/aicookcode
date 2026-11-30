@@ -103,3 +103,15 @@ test('muted text clears 4.5:1 against every light-theme surface', () => {
     assert.ok(contrast >= 4.5, `${key}: ${contrast.toFixed(2)}:1`);
   }
 });
+
+ test('local media referenced by built pages are present', () => {
+  for (const { file, nodes } of pages) {
+    for (const { node } of nodes.filter(({ node }) => ['video', 'audio', 'source'].includes(node.tagName))) {
+      const src = attr(node, 'src');
+      if (src?.startsWith('/')) assert.ok(existsSync(new URL('.' + src, root)), `${file}: missing ${src}`);
+    }
+  }
+  for (const src of ['/media/open-avatar-studio/oas-final.mp4', '/media/kaggle-gpu-talking-avatar/homepage.png', '/media/kaggle-gpu-talking-avatar/gpu-quotas.png', '/media/kaggle-gpu-talking-avatar/notebook-inputs.png']) {
+    assert.ok(existsSync(new URL('.' + src, root)), src);
+  }
+});

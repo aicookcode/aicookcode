@@ -9,7 +9,7 @@
 
 ## 本地运行
 
-环境：Node.js 22.12 或更高版本、npm、Git。项目固定 `.node-version` 为 22，建议使用最新 Node 22 LTS。
+环境：Node.js 22.12 或更高版本、npm、Git。统一使用 npm 与 `package-lock.json`，不再维护其他包管理器锁文件。项目固定 `.node-version` 为 22，建议使用最新 Node 22 LTS。
 
 ```bash
 npm ci
@@ -21,6 +21,7 @@ npm run dev
 ```bash
 npm run check    # Astro / TypeScript 检查
 npm run build    # 生成 dist 静态文件
+npm test         # 验证构建产物和统计逻辑
 npm run preview  # 本地预览生产构建
 ```
 
@@ -31,10 +32,10 @@ npm run preview  # 本地预览生产构建
 - 浏览器端全文搜索，支持标题、摘要、标签、分类与 Markdown 正文；按标题和标签加权排序。
 - 分类筛选、深浅主题、本地保存主题偏好、移动端导航与键盘可访问搜索弹窗。
 - RSS、站点地图、robots.txt、canonical、Open Graph、文章结构化数据。
-- 文章前后步骤和按相关性排序的推荐；生产域 GA4 有效阅读与交互事件，并提供浏览器级自访排除。
+- 文章前后步骤和按相关性排序的推荐；生产域 GA4 默认关闭，经用户主动同意后记录有效阅读与交互事件，并提供浏览器级撤回入口。
 - 隐私政策、服务条款、免责声明和联系页面，方便长期运营与广告审核。
 - GitHub Actions 类型检查和生产构建，Cloudflare Pages 静态缓存与响应头。
-- 10 篇可编辑的原创文章；第三方开源项目已明确标注归属。
+- 13 篇保留的技术文章；开源项目页只展示本站维护的项目。文章数量随内容集合动态更新。
 
 搜索索引直接加载到浏览器，适合小中型个人博客。大量长文时可改用 Pagefind 分片索引。本站不包含用户账户、评论后端、邮件订阅服务或模型 API 服务。
 
@@ -52,7 +53,7 @@ src/pages/                 静态路由、RSS 与搜索索引
 src/styles/global.css      响应式样式与主题
 public/images/             本地封面素材
 public/_headers            Cloudflare 响应头
-public/_redirects          历史图标地址的 301 跳转
+public/_redirects          历史图标及合并内容的 301 跳转
 ```
 
 ## 新增文章
@@ -107,8 +108,13 @@ draft: false
 
 ## 素材与字体
 
-封面图片本地保存，不在运行时请求 Unsplash。生产构建会自动为组件封面、品牌图和 Markdown 正文图片生成响应式 WebP，提供 srcset/sizes、真实尺寸和懒加载；原图地址保留。开发模式保留原图，检查压缩效果请运行 `npm run build` 与 `npm run preview`。来源及许可链接见 [素材说明](docs/ASSETS.md)。页面使用系统字体，不再请求 Google Fonts。
+封面图片本地保存，不在运行时请求 Unsplash。生产构建会自动为组件封面、品牌图和 Markdown 正文图片生成响应式 WebP，提供 srcset/sizes、真实尺寸和懒加载；仍使用的原图地址保留；删除文章的无引用媒体不再随站点部署。开发模式保留原图，检查压缩效果请运行 `npm run build` 与 `npm run preview`。来源及许可链接见 [素材说明](docs/ASSETS.md)。页面使用系统字体，不再请求 Google Fonts。
 
 ## 许可
 
 本项目未代替站点所有者指定代码与文章的开源许可证。公开仓库前请按你的授权意图添加 LICENSE；第三方素材仍遵守各自许可。
+
+## 维护待办（暂缓）
+
+- Cookie 授权交互及广告加载控制：AdSense 审核通过后、正式投放广告前完成。当前保留验证 Meta 与 ads.txt，广告脚本默认关闭（`PUBLIC_ENABLE_ADSENSE` 未设为 `true`），GA4 默认关闭。正式投放前配置适用地区的 Google 认证 CMP，不要提前启用广告变量。
+- 生产环境自动化验收：后续维护时再新增部署后 HTTP、链接、索引和媒体检查；现阶段保留已有 GitHub Actions 静态构建测试。

@@ -13,7 +13,7 @@
 - 首页保留精选文章入口，专题通过文章列表提供静态 HTML 文本链接。首页和专题页不展示“从一个具体任务开始”模块。文章显示路线目录与前后步骤；相关推荐优先同一路线、共同标签，再考虑分类和发布时间。
 - `ai-tutor-kids` 和 `agent-loop-guide` 更新标题、摘要、可手工核对的操作示例、验收与停止条件，保留原演示图片。新增示例明确标注为示例，没有补写虚构的测试成绩。
 - 文章更新日期同时显示在正文、结构化数据与 sitemap；列表的 lastmod 随已发布文章的最新内容日期推进，不随每次构建刷新。
-- GA4 统一到 `Analytics.astro`，仅正式域名 `aicookcode.com` 加载。本地开发与 Pages 预览域不发送统计；隐私页提供当前浏览器退出和恢复入口。
+- GA4 统一到 `Analytics.astro`，默认关闭，仅正式域名 `aicookcode.com` 且访客主动同意后加载。本地开发与 Pages 预览域不发送统计；隐私页提供当前浏览器同意和撤回入口。
 - 复制文章链接使用 canonical，避免把访问者的 UTM 或内部测试参数继续传播。
 
 ## 六个旧标签的处理结论
@@ -59,3 +59,10 @@ npm test
 回归覆盖构建产物中的站内链接、canonical、sitemap、旧标签排除、重点文章入口，以及统计的生产域限制、退出设置、有效阅读阈值和交互事件。
 
 参考：[Google 可抓取链接](https://developers.google.com/search/docs/crawling-indexing/links-crawlable)、[sitemap 与 lastmod](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap)、[GA4 自定义事件](https://developers.google.com/analytics/devguides/collection/ga4/events)、[关联 GSC](https://support.google.com/analytics/answer/10737381)、[标记关键事件](https://support.google.com/analytics/answer/13128484)。
+
+## 2026-11-30 整改补充
+
+- 保留 13 篇文章，原有四大分类保持稳定。首页、归档、分类、站内搜索、RSS 和 sitemap 按同一已发布集合生成。
+- 开源项目页仅展示本站维护的项目；旧 UI 单篇专题及旧 Kaggle 教程分别跳转至保留文章，其他删除文章返回 404。
+- Pages 默认域名及预览域名设置 noindex 响应头，正式域名 canonical 与 robots 规则不变。
+- AdSense 默认关闭广告请求并保留验证信息；GA4 需要主动同意。Cookie 授权交互与生产环境自动化验收暂缓，详见 README。
