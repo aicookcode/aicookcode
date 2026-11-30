@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { parse } from 'parse5';
 
 const root = new URL('../dist/', import.meta.url);
 const site = 'https://aicookcode.com';
@@ -73,7 +74,7 @@ test('priority tutorials retain crawlable links without the removed task module'
 test('curated topic hubs and member articles link to each other in static HTML', () => {
   for (const [slug, articles] of [
     ['workbuddy', ['workbuddy-mini-program-development', 'workbuddy-mini-program-launch']],
-    ['ai-avatar', ['ai-talking-avatar', 'local-voice-cloning', 'kaggle-gpu-talking-avatar', 'open-avatar-studio']],
+    ['ai-avatar', ['ai-talking-avatar', 'local-voice-cloning', 'open-avatar-studio']],
     ['ui-assets', ['ui-assets-skill', 'website-clone-ai']],
   ]) {
     for (const listing of ['/topics/', '/topics/ai/']) {
@@ -93,7 +94,7 @@ test('technical articles keep their editorial titles and use separate search met
   assert.match(html, /"@type":\["BlogPosting","TechArticle"\]/);
   const sequence = html.match(/<nav class="reading-path"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.match(sequence, /href="\/articles\/ai-talking-avatar\/"/);
-  assert.match(sequence, /href="\/articles\/kaggle-gpu-talking-avatar\/">下一步：/);
+  assert.match(sequence, /href="\/articles\/open-avatar-studio\/">下一步：/);
   assert.match(page('/projects/'), /href="https:\/\/github\.com\/aicookcode\/local-tts-lab"/);
 });
 
@@ -115,22 +116,55 @@ test('independent product entries appear in the about context without a global c
   }
 });
 
-// Ensure content cleanup is reflected in every published article surface.
-test('only the approved fifteen articles are published in routes, search, RSS and sitemap', () => {
-  const approved = ["agent-loop-guide","ai-app-checklist","ai-talking-avatar","astro-cloudflare","environment-variables","flight-price-deploy","kaggle-gpu-talking-avatar","local-voice-cloning","node-service-runtime","open-avatar-studio","ui-assets-skill","video-subtitle-ai","website-clone-ai","workbuddy-mini-program-development","workbuddy-mini-program-launch"].map((slug) => '/articles/' + slug + '/');
-  const retired = ["stanford-cs329z-ai-agents","datasource-api-collection","claude-feishu-integration","moneyprinterturbo","crawler-skills","social-reader-ai","voice-clone-local-tool","clipforge-ai-short-video","meeting-recorder-local","makefun-agent-bounty","workbuddy-5-settings","architecture-diagram-skill","ai-tutor-kids","ai-prompt-workflow"].map((slug) => '/articles/' + slug + '/');
-  assert.deepEqual(new Set(pages.map(({ path }) => path).filter((path) => path.startsWith('/articles/') && path !== '/articles/')), new Set(approved));
-  const search = JSON.parse(read('search-index.json'));
-  assert.deepEqual(new Set(search.map((item) => item.url)), new Set(approved));
-  const rss = read('rss.xml');
-  const sitemap = read('sitemap-0.xml');
-  for (const path of approved) {
-    assert.ok(rss.includes(site + path), path);
-    assert.ok(sitemap.includes(site + path), path);
+// Compare rendered surfaces instead of freezing the article count at fifteen.
+const attr = (node, name) => node.attrs?.find((item) => item.name === name)?.value;
+function elements(node, predicate) {
+  return [...(predicate(node) ? [node] : []), ...(node.childNodes ?? []).flatMap((child) => elements(child, predicate))];
+}
+const textContent = (node) => node.nodeName === '#text' ? node.value : (node.childNodes ?? []).map(textContent).join('');
+const cards = (node) => elements(node, (item) => attr(item, 'class')?.split(/\s+/).includes('post-card'))
+  .map((item) => ({ id: attr(item, 'data-post-id'), category: attr(item, 'data-category') }));
+const articleUrl = (id) => '/articles/' + id + '/';
+
+test('homepage latest posts, archive and category listings share the same ordered published articles', () => {
+  const archive = parse(page('/articles/'));
+  const all = cards(archive);
+  assert.ok(all.length > 0);
+  assert.equal(new Set(all.map((post) => post.id)).size, all.length);
+  const count = elements(archive, (node) => attr(node, 'data-post-count') !== undefined)[0];
+  assert.equal(textContent(count).trim(), all.length + ' 篇文章');
+  const homepage = parse(page('/'));
+  const latest = elements(homepage, (node) => attr(node, 'data-latest-posts') !== undefined)[0];
+  assert.deepEqual(cards(latest), all.slice(0, 6));
+  const directory = parse(page('/topics/'));
+  let sum = 0;
+  for (const slug of ['ai', 'github', 'web', 'tools']) {
+    const expected = all.filter((post) => post.category === slug);
+    const counter = elements(directory, (node) => attr(node, 'data-category-count') === slug)[0];
+    assert.equal(textContent(counter).trim(), expected.length + ' 篇笔记', slug);
+    const topic = parse(page('/topics/' + slug + '/'));
+    const header = elements(topic, (node) => attr(node, 'data-topic-post-count') !== undefined)[0];
+    assert.equal(Number(attr(header, 'data-topic-post-count')), expected.length, slug);
+    assert.deepEqual(cards(topic), expected, slug);
+    sum += expected.length;
   }
+  assert.equal(sum, all.length);
+});
+
+test('article routes, archive, search, RSS and sitemap contain the same published URLs and exclude retired articles', () => {
+  const published = cards(parse(page('/articles/'))).map((post) => articleUrl(post.id));
+  const retired = ["stanford-cs329z-ai-agents","datasource-api-collection","claude-feishu-integration","moneyprinterturbo","crawler-skills","social-reader-ai","voice-clone-local-tool","clipforge-ai-short-video","meeting-recorder-local","makefun-agent-bounty","workbuddy-5-settings","architecture-diagram-skill","ai-tutor-kids","ai-prompt-workflow","kaggle-gpu-talking-avatar"].map(articleUrl);
+  assert.deepEqual(new Set(pages.map(({ path }) => path).filter((path) => path.startsWith('/articles/') && path !== '/articles/')), new Set(published));
+  const search = JSON.parse(read('search-index.json'));
+  assert.deepEqual(search.map((item) => item.url), published);
+  const rss = read('rss.xml');
+  const rssLinks = [...rss.matchAll(/<link>([^<]+)<\/link>/g)].map((match) => match[1]).filter((url) => url.startsWith(site + '/articles/'));
+  assert.deepEqual(new Set(rssLinks), new Set(published.map((path) => site + path)));
+  const sitemap = read('sitemap-0.xml');
+  const sitemapLinks = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => match[1]).filter((url) => url.startsWith(site + '/articles/') && url !== site + '/articles/');
+  assert.deepEqual(new Set(sitemapLinks), new Set(published.map((path) => site + path)));
   for (const path of retired) {
-    assert.ok(!rss.includes(site + path), path);
-    assert.ok(!sitemap.includes(site + path), path);
+    assert.ok(!published.includes(path), path);
     assert.ok(!existsSync(new URL(path.slice(1) + 'index.html', root)), path);
   }
 });

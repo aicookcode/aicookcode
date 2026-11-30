@@ -4,6 +4,7 @@ seoTitle: "Kaggle 免费 GPU 数字人教程：用照片和音频生成口播视
 technical: true
 description: "基于 Kaggle 免费 GPU 和开源模型，搭建一套可复用的数字人视频生成流程。包含成片演示、模型分工、素材配置和使用教程。"
 pubDate: 2026-11-28T06:06:18-05:00
+updatedDate: 2026-11-30
 category: "AI 应用"
 tags: ["Kaggle", "GPU", "AI数字人", "数字人口播", "Qwen3-TTS"]
 cover: "/media/open-avatar-studio/cover.jpg"
@@ -14,11 +15,15 @@ featuredOrder: 1
 
 <img class="article-cover" src="/media/open-avatar-studio/cover.jpg" alt="数字人视频，可复用流程。暖色窗光照在浅木桌面上，笔记本电脑正在播放身穿玫瑰色上衣的数字人口播视频。" width="1600" height="900" />
 
-[上一篇](/articles/kaggle-gpu-talking-avatar/)，我借助 Kaggle 提供的免费 GPU，用一张照片生成了一段数字人视频。
+在和一位视频博主交流 AI 创作应用时，她提出了一个很实际的需求：希望只用一张人物照片，就能生成自然的数字人口播视频，同时尽可能降低制作成本。
 
-这次，我把上一篇的方法用到了一位视频博主的创作中。为了帮她优化制作流程，我在有限的 GPU 算力下继续调整生成效果，力求**让人物的口型更贴合语音、表情更自然，并将整个流程整合成一套可重复运行的系统**。
+目前，使用在线 AI 视频生成服务往往需要付费，而在本地部署开源模型，又面临 GPU 算力不足的问题。经过一番研究和尝试，我最终选择利用 **Kaggle 提供的免费 GPU 算力，搭建一套基于开源模型的数字人视频生成流程**。
 
-现在，这套系统已经能稳定出片。先来看一段她用这套流程制作的视频。原地址：https://weixin.qq.com/sph/A39yie7PY4
+为了兼顾生成效果与算力成本，我不断尝试不同的模型组合，优化生成流程，让人物的口型更贴合语音、表情和眨眼更加自然。同时，针对长视频生成过程中可能出现的会话中断问题，加入了进度保存和断点续跑机制，避免任务中断后从头开始。
+
+最终，我将语音合成、人像驱动、表情增强、视频合成和进度管理等环节整合成了一套可重复使用的数字人视频生成系统，并将它命名为 **Open Avatar Studio**。
+
+先来看一段这位博主使用这套流程制作的视频。原地址：https://weixin.qq.com/sph/A39yie7PY4
 
 <figure class="article-demo">
   <video controls playsinline preload="none" width="940" height="1672" poster="/media/open-avatar-studio/video-poster.jpg" aria-label="Open Avatar Studio 数字人口播成片">
@@ -28,7 +33,9 @@ featuredOrder: 1
   <figcaption>Open Avatar Studio 数字人口播成片 · 1 分 08 秒</figcaption>
 </figure>
 
-接下来，我会介绍这套系统的搭建思路，以及从准备素材到导出成片的具体步骤。
+接下来，我会先介绍这套系统的技术路线和实测过程，再从 Kaggle 账号注册、GPU 配置开始，一步步讲解如何使用自己的素材生成并导出成片。
+
+**整个流程在 Kaggle 的免费 GPU 额度内完成，无需购买显卡，也无需支付模型 API 调用费用。** 即使你的电脑配置不高，也可以跟着教程动手尝试。
 
 ## 1. 数字人视频的难点与取舍
 
@@ -359,9 +366,49 @@ for i in range(done + 1, total_units + 1):
 
 在 Kaggle 的免费 GPU 上，我多次跑通了从口播文案到成片的完整流程。生成约 **1 分钟**的视频，实测耗时约 **20 分钟**。
 
-## 11. 实战教程：在 Kaggle 运行完整系统
+## 11. 认识 Kaggle
 
-Kaggle 的注册和基本操作，可以参考[上一篇 Kaggle 免费 GPU 教程](/articles/kaggle-gpu-talking-avatar/)。
+在开始实战之前，先了解一下这套系统运行的平台，以及它如何解决本地 GPU 算力不足的问题。
+
+Kaggle 是 Google 旗下的数据科学与机器学习平台。对于普通用户，可以把它理解为一台通过浏览器使用的云端电脑。它提供有额度限制的免费 GPU 资源，即使本地电脑没有独立显卡，也可以尝试运行对算力要求较高的开源 AI 模型。
+
+<figure class="article-figure">
+  <a href="/media/kaggle-gpu-talking-avatar/homepage.png" aria-label="查看原图：Kaggle 官网首页">
+    <img src="/media/kaggle-gpu-talking-avatar/homepage.png" alt="Kaggle 官网首页" />
+  </a>
+  <figcaption>Kaggle 官网首页</figcaption>
+</figure>
+
+### Notebook、Datasets 和 Models
+
+| 名称 | 可以理解为 | 在本教程中的用途 |
+|---|---|---|
+| Notebook | 执行任务的工作台 | 导入项目代码、配置运行设备、生成视频 |
+| Datasets | 保存文件的文件夹 | 挂载人物照片、音频、文案、项目公开模型数据集，以及保存私有检查点 |
+| Models | 模型仓库 | 存放和引用模型及配套文件；本项目已将所需模型整理为公开 Datasets，无需另外上传到 Models |
+
+Notebook 的运行环境是临时的，重启或结束会话后，未持久化的文件可能丢失。因此，本教程把输入素材保存在私有数据集，通过 **Add Input** 挂载素材及模型，并使用后文的私有检查点机制保存生成进度。
+
+不需要从零编写 Python 代码：接下来的实战教程会提供现成的 Open Avatar Studio Notebook（`.ipynb` 文件），导入后按步骤配置即可。
+
+## 12. 实战教程：在 Kaggle 运行完整系统
+
+### 开始之前｜注册 Kaggle 账号与开通 GPU
+
+1. 打开 [Kaggle 官网](https://www.kaggle.com/)，注册或登录账号，按页面提示完成基本信息填写和账号验证。
+2. 进入账号的 **Settings**，找到 **Phone Verification**，按提示完成手机号验证。使用 GPU 前需要满足平台的账号验证要求。
+3. 在账号设置中查看可用存储空间和 GPU 使用额度。如果没有看到 GPU 选项，先确认账号验证状态和剩余额度。
+
+<figure class="article-figure">
+  <a href="/media/kaggle-gpu-talking-avatar/gpu-quotas.png" aria-label="查看原图：Kaggle 账号设置中的 GPU 和存储额度">
+    <img src="/media/kaggle-gpu-talking-avatar/gpu-quotas.png" alt="Kaggle 账号设置中的 GPU 使用额度和存储空间" />
+  </a>
+  <figcaption>查看账号的 GPU 额度与存储空间</figcaption>
+</figure>
+
+此前实测账号的 GPU 额度为每周 30 小时，实际可用额度、设备类型和使用限制以当前账号页面为准。GPU 会话运行期间会消耗额度，建议先准备素材和配置，确实需要推理时再启用 GPU；保存并检查成片后，及时停止不再使用的会话。关闭浏览器页面不等于停止任务。
+
+完成账号验证后，就可以开始准备素材。
 
 ### 第一步｜准备并上传口播素材
 
@@ -615,7 +662,7 @@ STAGE3_ASSEMBLE_FINAL = True
 
 以后制作新的口播视频，把素材上传到 `my-avatar` 数据集，在 Cell 1 更新素材路径并为新任务换一个 `PERSIST_DATASET`，再运行 Notebook。
 
-## 12. 写在最后
+## 13. 写在最后
 
 整个制作过程都是免费的，成片效果和耗时都符合预期。这套流程在效果和成本之间找到了平衡。
 

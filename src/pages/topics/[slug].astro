@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
 import { categories } from '../../config/site';
-import { getPosts } from '../../lib/posts';
+import { getPosts, getCategoryPosts } from '../../lib/posts';
 import { ArrowLeft } from '@lucide/astro';
 import { focusTopics } from '../../config/focus-topics';
 import FocusTopics from '../../components/FocusTopics.astro';
@@ -20,13 +20,13 @@ const posts = topic
       if (!post) throw new Error(`Missing published topic article: ${step.id}`);
       return post;
     })
-  : all.filter((post) => post.data.category === category!.name);
+  : getCategoryPosts(all, category!.slug);
 const name = topic?.name ?? category!.name;
 const description = topic?.description ?? (category!.slug === 'ai'
   ? '阅读 WorkBuddy 微信小程序开发与上线、AI 数字人口播、本地声音克隆和 AI 工作流教程，按截图、操作步骤与验收方法完成自己的项目。'
   : category!.description);
 const title = topic?.title ?? (category!.slug === 'ai' ? 'AI 应用教程：WorkBuddy、数字人与开发实践' : category!.name);
 ---
-<BaseLayout title={`${title} · AICookCode`} description={description}><div class="container archive-page"><header class="page-heading"><a class="back-link" href="/topics/"><ArrowLeft size={16} />全部专题</a><h1>{name}<span class="heading-dot">.</span></h1><p>{description} <span class="muted">/ {posts.length} 篇笔记</span></p></header>
+<BaseLayout title={`${title} · AICookCode`} description={description}><div class="container archive-page"><header class="page-heading"><a class="back-link" href="/topics/"><ArrowLeft size={16} />全部专题</a><h1>{name}<span class="heading-dot">.</span></h1><p>{description} <span class="muted" data-topic-post-count={posts.length}>/ {posts.length} 篇笔记</span></p></header>
 {topic && <section class="prose"><h2>从哪里开始</h2><p>{topic.introduction}</p><ol>{topic.steps.map((step, index) => <li><a href={`/articles/${step.id}/`}>{posts[index].data.title}</a>：{step.goal}</li>)}</ol></section>}
 <div class="posts-grid">{posts.map((post) => <PostCard post={post} />)}</div>{category?.slug === 'ai' && <FocusTopics />}</div></BaseLayout>

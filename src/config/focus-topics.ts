@@ -18,8 +18,7 @@ export const focusTopics = [
     steps: [
       { id: 'ai-talking-avatar', goal: '用一张照片和短音频检查人物、声音与口型。' },
       { id: 'local-voice-cloning', goal: '按实测机器配置运行 Qwen3-TTS 与 ZipVoice。' },
-      { id: 'kaggle-gpu-talking-avatar', goal: '配置 Kaggle 免费 GPU，用开源模型生成数字人口播视频。' },
-      { id: 'open-avatar-studio', goal: '用 Kaggle 生成数字人口播视频，保存进度并在中断后续跑。' },
+      { id: 'open-avatar-studio', goal: '从 Kaggle 注册与 GPU 配置开始，生成数字人口播视频，保存进度并在中断后续跑。' },
     ],
   },
   {

@@ -1,12 +1,16 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
-import { site } from '../config/site';
+import { site, categories } from '../config/site';
 import { learningPaths } from '../config/learning-paths';
 import { focusTopics } from '../config/focus-topics';
 
 export type Post = CollectionEntry<'blog'>;
 export async function getPosts() {
   return (await getCollection('blog', ({ data }) => data.visible && !data.draft && data.pubDate <= new Date()))
-    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf() || a.id.localeCompare(b.id));
+}
+export function getCategoryPosts(posts: Post[], slug: string) {
+  const category = categories.find((item) => item.slug === slug);
+  return category ? posts.filter((post) => post.data.category === category.name) : [];
 }
 export const postPath = (post: Post) => `/articles/${post.id}/`;
 export const postUrl = (post: Post) => `${site.url}${postPath(post)}`;

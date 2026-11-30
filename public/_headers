@@ -8,7 +8,28 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /search-index.json
+  Cache-Control: no-cache
   X-Robots-Tag: noindex, nofollow
 
 /rss.xml
+  Cache-Control: no-cache
   X-Robots-Tag: noindex, follow
+
+# Revalidate content listings and metadata after a deployment; hashed assets remain immutable.
+/
+  Cache-Control: no-cache
+
+/articles/
+  Cache-Control: no-cache
+
+/topics/
+  Cache-Control: no-cache
+
+/topics/*
+  Cache-Control: no-cache
+
+/sitemap-index.xml
+  Cache-Control: no-cache
+
+/sitemap-*.xml
+  Cache-Control: no-cache
