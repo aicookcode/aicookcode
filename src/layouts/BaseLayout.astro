@@ -46,7 +46,6 @@ const siteSchema = {
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <Analytics />
     {!noindex && <meta name="google-adsense-account" content="ca-pub-7406570589396554" />}
     {type === 'article' && !noindex && import.meta.env.PUBLIC_ENABLE_ADSENSE === 'true' && <AdSense />}
     <title>{title}</title>
@@ -75,7 +74,8 @@ const siteSchema = {
   <body id="top" class:list={{ 'page-article': type === 'article', 'page-articles': isArticlesPage }}>
     <a class="skip-link" href="#main">跳转到正文</a>
     <Header />
-    <main id="main"><slot /></main>
+    <Analytics />
+    <main id="main" tabindex="-1"><slot /></main>
     <Footer />
     <Search />
   </body>

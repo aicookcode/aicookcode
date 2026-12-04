@@ -183,6 +183,17 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
   assert.ok(read('_redirects').includes('/articles/kaggle-gpu-talking-avatar/ /articles/open-avatar-studio/ 301'));
 });
 
+test('the built home and article pages render both analytics choices before the main content', () => {
+  for (const path of ['/', '/articles/agent-loop-guide/']) {
+    const html = page(path);
+    const notice = html.match(/<section\b[^>]*data-analytics-preference[^>]*>[\s\S]*?<\/section>/);
+    assert.ok(notice && notice.index < html.indexOf('<main '), path);
+    assert.match(notice[0], /<section\b[^>]*\bhidden\b/);
+    assert.match(notice[0], /<button\b[^>]*data-analytics-choice="off"/);
+    assert.match(notice[0], /<button\b[^>]*data-analytics-choice="on"/);
+  }
+});
+
  test('projects page lists only maintained projects with links to their tutorials', () => {
   const html = page('/projects/');
   for (const slug of ['open-avatar-studio', 'local-voice-cloning', 'ui-assets-skill']) assert.ok(html.includes(`href="/articles/${slug}/"`), slug);
@@ -191,7 +202,7 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
 });
 
  test('Pages aliases are noindex without blocking the canonical host', () => {
-  const headers = read('_headers');
+  const headers = read('_headers').replaceAll('\r\n', '\n');
   assert.ok(headers.includes('https://:project.pages.dev/*\n  X-Robots-Tag: noindex'));
   assert.ok(headers.includes('https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex'));
   assert.doesNotMatch(headers, /https:\/\/aicookcode\.com\/\*\s+X-Robots-Tag:\s*noindex/);

@@ -1,30 +1,66 @@
+<section class="analytics-preference" data-analytics-preference aria-label="访问统计" hidden>
+  <div class="container analytics-preference-inner">
+    <p>允许使用 Google Analytics 统计页面浏览，帮助我们了解哪些内容有用。<a href="/privacy/">隐私政策</a></p>
+    <div class="analytics-preference-actions">
+      <button type="button" data-analytics-choice="off">拒绝统计</button>
+      <button type="button" data-analytics-choice="on">允许统计</button>
+    </div>
+  </div>
+</section>
+
 <!-- Only the canonical production host collects analytics. The preference is per browser. -->
 <script is:inline>
   (() => {
-    const preference = new URLSearchParams(location.search).get('analytics');
     if (location.hostname !== 'aicookcode.com') return;
-    let enabled = preference === 'on';
-    try {
-      if (preference === 'off') {
-        localStorage.setItem('analytics-disabled', 'true');
-        localStorage.removeItem('analytics-consent');
-      }
-      if (preference === 'on') {
-        localStorage.removeItem('analytics-disabled');
-        localStorage.setItem('analytics-consent', 'true');
-      }
-      enabled = localStorage.getItem('analytics-consent') === 'true' && localStorage.getItem('analytics-disabled') !== 'true';
-    } catch { /* Do not infer consent when browser storage is unavailable. */ }
-    if (!enabled || preference === 'off') return;
 
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () { window.dataLayer.push(arguments); };
-    window.gtag('js', new Date());
-    window.gtag('config', 'G-DPEF8K5DH3');
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DPEF8K5DH3';
-    document.head.append(script);
+    function savePreference(preference) {
+      try {
+        if (preference === 'on') {
+          localStorage.setItem('analytics-consent', 'true');
+          localStorage.removeItem('analytics-disabled');
+        } else {
+          localStorage.setItem('analytics-disabled', 'true');
+          localStorage.removeItem('analytics-consent');
+        }
+      } catch { /* The explicit choice still applies to this page. */ }
+    }
+
+    function loadAnalytics() {
+      if (window.gtag) return;
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag('js', new Date());
+      window.gtag('config', 'G-DPEF8K5DH3');
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=G-DPEF8K5DH3';
+      document.head.append(script);
+    }
+
+    let preference = new URLSearchParams(location.search).get('analytics');
+    if (preference === 'on' || preference === 'off') {
+      savePreference(preference);
+    } else {
+      try {
+        if (localStorage.getItem('analytics-disabled') === 'true') preference = 'off';
+        else if (localStorage.getItem('analytics-consent') === 'true') preference = 'on';
+      } catch { /* Browser storage is unavailable. Wait for an explicit choice. */ }
+    }
+
+    if (preference === 'on') loadAnalytics();
+    if (preference === 'on' || preference === 'off') return;
+
+    const notice = document.querySelector('[data-analytics-preference]');
+    for (const button of notice.querySelectorAll('button[data-analytics-choice]')) {
+      button.addEventListener('click', () => {
+        const choice = button.dataset.analyticsChoice;
+        savePreference(choice);
+        notice.hidden = true;
+        if (choice === 'on') loadAnalytics();
+        document.getElementById('main')?.focus({ preventScroll: true });
+      });
+    }
+    notice.hidden = false;
   })();
 </script>
 <script>
@@ -90,3 +126,45 @@
     addEventListener('blur', checkReading);
   }
 </script>
+
+<style>
+  .analytics-preference {
+    background: var(--surface-soft);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .analytics-preference-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 24px;
+    padding-block: 12px;
+    font-size: 13px;
+  }
+
+  .analytics-preference-inner a {
+    margin-inline-start: 0.5em;
+    color: var(--green);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .analytics-preference-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .analytics-preference-actions button {
+    min-height: 36px;
+    padding: 6px 12px;
+    border: 1px solid var(--green);
+    border-radius: 4px;
+    background: var(--surface);
+    color: var(--green);
+  }
+
+  .analytics-preference-actions button:hover {
+    background: var(--green-soft);
+  }
+</style>

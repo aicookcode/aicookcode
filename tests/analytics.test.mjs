@@ -26,12 +26,22 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map([['an
     closest() { return this; }
   }
   const content = { dataset: { articleId: 'agent-loop-guide' }, getBoundingClientRect: () => ({ top, height: 4000 }) };
+  const choiceListeners = new Map();
+  const choices = ['off', 'on'].map((choice) => ({
+    dataset: { analyticsChoice: choice },
+    addEventListener: (name, callback) => {
+      assert.equal(name, 'click');
+      choiceListeners.set(choice, callback);
+    },
+  }));
+  const notice = { hidden: true, querySelectorAll: () => choices };
   const document = {
     visibilityState: 'visible',
     hasFocus: () => focused,
     head: { append: (script) => scripts.push(script) },
     createElement: () => ({}),
-    querySelector: () => article ? content : null,
+    getElementById: () => null,
+    querySelector: (selector) => selector === '[data-analytics-preference]' ? notice : article ? content : null,
     addEventListener: (name, callback) => documentListeners.set(name, callback),
     removeEventListener: (name) => documentListeners.delete(name),
   };
@@ -58,7 +68,8 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map([['an
   context.require = () => ({ trackEvent });
   runInContext(client, context);
   return {
-    context, scripts, storage,
+    context, scripts, storage, notice,
+    choose: (choice) => choiceListeners.get(choice)(),
     events: () => Array.from(context.dataLayer ?? [], (item) => Array.from(item)).filter((item) => item[0] === 'event'),
     tick: (seconds) => { for (let i = 0; i < seconds; i++) { now += 1000; interval?.(); } },
     reach: () => { top = -2300; windowListeners.get('scroll')?.(); },
@@ -77,11 +88,12 @@ test('GA4 initializes once on the production host and remains disabled on local 
   assert.equal(configs.length, 1);
   assert.equal(configs[0][1], 'G-DPEF8K5DH3');
   for (const host of ['localhost', '127.0.0.1', 'preview.aicookcode.pages.dev']) {
-    const preview = browser({ host });
+    const preview = browser({ host, search: '?analytics=on', storage: new Map() });
     preview.click(`https://${host}/rss.xml`);
     preview.reach(); preview.tick(65);
     assert.equal(preview.scripts.length, 0, host);
     assert.equal(preview.events().length, 0, host);
+    assert.equal(preview.notice.hidden, true, host);
   }
 });
 
@@ -97,6 +109,29 @@ test('analytics defaults to off without explicit consent and opt-out persists ac
   assert.equal(browser({ storage: disabled.storage }).scripts.length, 0);
   assert.equal(browser({ storage: disabled.storage, search: '?analytics=on' }).scripts.length, 1);
   assert.equal(browser({ search: '?analytics=off', brokenStorage: true }).scripts.length, 0);
+});
+
+test('the notice starts analytics on the current page only after acceptance and remembers both choices', () => {
+  const visitor = browser({ storage: new Map() });
+  assert.equal(visitor.notice.hidden, false);
+  assert.equal(visitor.scripts.length, 0);
+  visitor.choose('on');
+  assert.equal(visitor.notice.hidden, true);
+  assert.equal(visitor.scripts.length, 1);
+  const config = Array.from(visitor.context.dataLayer).find((item) => item[0] === 'config');
+  assert.equal(config[1], 'G-DPEF8K5DH3');
+  assert.notEqual(config[2]?.send_page_view, false);
+  const returningVisitor = browser({ storage: visitor.storage });
+  assert.equal(returningVisitor.notice.hidden, true);
+  assert.equal(returningVisitor.scripts.length, 1);
+
+  const declined = browser({ storage: new Map() });
+  declined.choose('off');
+  assert.equal(declined.notice.hidden, true);
+  assert.equal(declined.scripts.length, 0);
+  const returningAfterDecline = browser({ storage: declined.storage });
+  assert.equal(returningAfterDecline.notice.hidden, true);
+  assert.equal(returningAfterDecline.scripts.length, 0);
 });
 
 test('effective reading requires both 60 active seconds and 75 percent of the actual article, once per load', () => {
