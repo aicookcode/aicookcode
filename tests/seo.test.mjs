@@ -183,14 +183,12 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
   assert.ok(read('_redirects').includes('/articles/kaggle-gpu-talking-avatar/ /articles/open-avatar-studio/ 301'));
 });
 
-test('the built home and article pages render both analytics choices before the main content', () => {
+test('the built home and article pages include the analytics bootstrap in the head without a consent bar', () => {
   for (const path of ['/', '/articles/agent-loop-guide/']) {
     const html = page(path);
-    const notice = html.match(/<section\b[^>]*data-analytics-preference[^>]*>[\s\S]*?<\/section>/);
-    assert.ok(notice && notice.index < html.indexOf('<main '), path);
-    assert.match(notice[0], /<section\b[^>]*\bhidden\b/);
-    assert.match(notice[0], /<button\b[^>]*data-analytics-choice="off"/);
-    assert.match(notice[0], /<button\b[^>]*data-analytics-choice="on"/);
+    const head = html.match(/<head>([\s\S]*?)<\/head>/)?.[1] ?? '';
+    assert.match(head, /www\.googletagmanager\.com\/gtag\/js\?id=G-DPEF8K5DH3/, path);
+    assert.doesNotMatch(html, /data-analytics-(?:preference|choice)\b/, path);
   }
 });
 

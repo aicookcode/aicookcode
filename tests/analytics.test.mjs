@@ -13,7 +13,7 @@ const helper = ts.transpileModule(readFileSync(new URL('../src/lib/analytics.ts'
   compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022 },
 }).outputText;
 
-function browser({ host = 'aicookcode.com', search = '', storage = new Map([['analytics-consent', 'true']]), brokenStorage = false, article = true } = {}) {
+function browser({ host = 'aicookcode.com', search = '', storage = new Map(), brokenStorage = false, article = true } = {}) {
   const scripts = [];
   const documentListeners = new Map();
   const windowListeners = new Map();
@@ -26,22 +26,12 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map([['an
     closest() { return this; }
   }
   const content = { dataset: { articleId: 'agent-loop-guide' }, getBoundingClientRect: () => ({ top, height: 4000 }) };
-  const choiceListeners = new Map();
-  const choices = ['off', 'on'].map((choice) => ({
-    dataset: { analyticsChoice: choice },
-    addEventListener: (name, callback) => {
-      assert.equal(name, 'click');
-      choiceListeners.set(choice, callback);
-    },
-  }));
-  const notice = { hidden: true, querySelectorAll: () => choices };
   const document = {
     visibilityState: 'visible',
     hasFocus: () => focused,
     head: { append: (script) => scripts.push(script) },
     createElement: () => ({}),
-    getElementById: () => null,
-    querySelector: (selector) => selector === '[data-analytics-preference]' ? notice : article ? content : null,
+    querySelector: () => article ? content : null,
     addEventListener: (name, callback) => documentListeners.set(name, callback),
     removeEventListener: (name) => documentListeners.delete(name),
   };
@@ -68,8 +58,7 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map([['an
   context.require = () => ({ trackEvent });
   runInContext(client, context);
   return {
-    context, scripts, storage, notice,
-    choose: (choice) => choiceListeners.get(choice)(),
+    context, scripts, storage,
     events: () => Array.from(context.dataLayer ?? [], (item) => Array.from(item)).filter((item) => item[0] === 'event'),
     tick: (seconds) => { for (let i = 0; i < seconds; i++) { now += 1000; interval?.(); } },
     reach: () => { top = -2300; windowListeners.get('scroll')?.(); },
@@ -81,57 +70,37 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map([['an
   };
 }
 
-test('GA4 initializes once on the production host and remains disabled on local and preview hosts', () => {
+test('GA4 starts by default on the production host and remains disabled on local and preview hosts', () => {
   const production = browser();
+  assert.equal(production.scripts.length, 1);
+  runInContext(bootstrap, production.context);
   assert.equal(production.scripts.length, 1);
   const configs = Array.from(production.context.dataLayer).filter((item) => item[0] === 'config');
   assert.equal(configs.length, 1);
   assert.equal(configs[0][1], 'G-DPEF8K5DH3');
+  assert.notEqual(configs[0][2]?.send_page_view, false);
   for (const host of ['localhost', '127.0.0.1', 'preview.aicookcode.pages.dev']) {
-    const preview = browser({ host, search: '?analytics=on', storage: new Map() });
+    const preview = browser({ host, search: '?analytics=on' });
     preview.click(`https://${host}/rss.xml`);
     preview.reach(); preview.tick(65);
     assert.equal(preview.scripts.length, 0, host);
     assert.equal(preview.events().length, 0, host);
-    assert.equal(preview.notice.hidden, true, host);
   }
 });
 
-test('analytics defaults to off without explicit consent and opt-out persists across visits', () => {
-  assert.equal(browser({ storage: new Map() }).scripts.length, 0);
-  const optedIn = browser({ storage: new Map(), search: '?analytics=on' });
-  assert.equal(optedIn.scripts.length, 1);
-  assert.equal(browser({ storage: optedIn.storage }).scripts.length, 1);
-  const disabled = browser({ search: '?analytics=off' });
+test('opting out takes effect immediately and persists until analytics is restored', () => {
+  const disabled = browser({ search: '?analytics=off', storage: new Map([['analytics-consent', 'true']]) });
   disabled.click('https://aicookcode.com/rss.xml');
   assert.equal(disabled.scripts.length, 0);
   assert.equal(disabled.events().length, 0);
   assert.equal(browser({ storage: disabled.storage }).scripts.length, 0);
   assert.equal(browser({ storage: disabled.storage, search: '?analytics=on' }).scripts.length, 1);
-  assert.equal(browser({ search: '?analytics=off', brokenStorage: true }).scripts.length, 0);
+  assert.equal(browser({ storage: disabled.storage }).scripts.length, 1);
 });
 
-test('the notice starts analytics on the current page only after acceptance and remembers both choices', () => {
-  const visitor = browser({ storage: new Map() });
-  assert.equal(visitor.notice.hidden, false);
-  assert.equal(visitor.scripts.length, 0);
-  visitor.choose('on');
-  assert.equal(visitor.notice.hidden, true);
-  assert.equal(visitor.scripts.length, 1);
-  const config = Array.from(visitor.context.dataLayer).find((item) => item[0] === 'config');
-  assert.equal(config[1], 'G-DPEF8K5DH3');
-  assert.notEqual(config[2]?.send_page_view, false);
-  const returningVisitor = browser({ storage: visitor.storage });
-  assert.equal(returningVisitor.notice.hidden, true);
-  assert.equal(returningVisitor.scripts.length, 1);
-
-  const declined = browser({ storage: new Map() });
-  declined.choose('off');
-  assert.equal(declined.notice.hidden, true);
-  assert.equal(declined.scripts.length, 0);
-  const returningAfterDecline = browser({ storage: declined.storage });
-  assert.equal(returningAfterDecline.notice.hidden, true);
-  assert.equal(returningAfterDecline.scripts.length, 0);
+test('a page opened with analytics=off stays disabled if browser storage is blocked', () => {
+  assert.equal(browser({ brokenStorage: true }).scripts.length, 1);
+  assert.equal(browser({ search: '?analytics=off', brokenStorage: true }).scripts.length, 0);
 });
 
 test('effective reading requires both 60 active seconds and 75 percent of the actual article, once per load', () => {

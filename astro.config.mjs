@@ -20,7 +20,7 @@ const recentlyUpdatedPages = new Map([
   ['/articles/', contentCleanup],
   ['/topics/tools/', contentCleanup],
   ['/topics/web/', contentCleanup],
-  ['/privacy/', contentCleanup],
+  ['/privacy/', new Date('2026-12-04T00:00:00.000Z')],
   ['/contact/', contentCleanup],
   ['/projects/', contentCleanup],
 ]);

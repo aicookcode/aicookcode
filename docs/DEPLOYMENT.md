@@ -304,4 +304,4 @@ Node.js version: 22.12.0
 
 `public/_headers` 对 Pages 默认域名和分支/部署预览域名设置 `X-Robots-Tag: noindex`，正式域名仍允许抓取与索引。参考 [Cloudflare Headers](https://developers.cloudflare.com/pages/configuration/headers/)；部署后可手动查看不同域名的响应头，旧部署不会被本次提交追溯更新。
 
-广告脚本默认不启用，保留 AdSense 验证 Meta 和 ads.txt。待审核通过并完成适用地区 CMP 配置后，再考虑设置 `PUBLIC_ENABLE_ADSENSE=true` 并重新构建。GA4 默认关闭，访客可以在页面顶部主动开启，也可以在隐私页更改选择。广告 Cookie 授权交互和生产环境自动化验收均暂缓。
+广告脚本默认不启用，保留 AdSense 验证 Meta 和 ads.txt。待审核通过并完成适用地区 CMP 配置后，再考虑设置 `PUBLIC_ENABLE_ADSENSE=true` 并重新构建。GA4 在正式域名默认开启，访客可以在隐私页关闭或恢复。广告 Cookie 授权交互和生产环境自动化验收均暂缓。
