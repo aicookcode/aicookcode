@@ -31,7 +31,7 @@ const older = categoryIndex >= 0 ? categoryPosts[categoryIndex + 1] : undefined;
 {!recommendationsOnly && steps.length < 2 && (older || newer) && <nav class="reading-path" aria-label="同专题前后篇">
   <p>继续阅读同专题文章</p>
   <div class="reading-path-neighbors">
-    {older && <a href={postPath(older)}>较早发布：{older.data.title}</a>}
-    {newer && <a href={postPath(newer)}>较晚发布：{newer.data.title}</a>}
+    {older && <a href={postPath(older)}>{older.data.title}</a>}
+    {newer && <a href={postPath(newer)}>{newer.data.title}</a>}
   </div>
 </nav>}
