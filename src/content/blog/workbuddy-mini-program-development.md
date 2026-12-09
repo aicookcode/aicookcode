@@ -1,7 +1,7 @@
 ---
 visible: true
-title: "WorkBuddy 微信小程序开发：从需求到模拟器运行"
-description: "用 WorkBuddy 完成微信小程序开发：需求拆解、工作空间、代码生成、微信开发者工具导入与模拟器运行。"
+title: "WorkBuddy 微信小程序开发教程：从零拆解需求到模拟器运行"
+description: "用 WorkBuddy 拆解小程序需求、建立工作空间并导入微信开发者工具，轻松跑通模拟器预览。"
 pubDate: 2026-08-23T07:40:00+08:00
 updatedDate: 2026-09-24T12:00:00+08:00
 category: "AI 应用"
