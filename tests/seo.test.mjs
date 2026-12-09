@@ -89,7 +89,7 @@ test('curated topic hubs and member articles link to each other in static HTML',
 test('technical articles keep their editorial titles and use separate search metadata', () => {
   const html = page('/articles/local-voice-cloning/');
   assert.match(html, /<title>Qwen3-TTS 与 ZipVoice 本地部署：Windows i5 纯 CPU 声音克隆实测 · AICookCode<\/title>/);
-  assert.match(html, /<h1>普通笔记本也能本地克隆配音：Qwen3-TTS 与 ZipVoice 实战<\/h1>/);
+  assert.match(html, /<h1>普通笔记本本地声音克隆：Qwen3-TTS 与 ZipVoice 实战指南<\/h1>/);
   assert.match(html, /"@type":\["BlogPosting","TechArticle"\]/);
   const sequence = html.match(/<nav class="reading-path"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.match(sequence, /href="\/articles\/ai-talking-avatar\/"/);
