@@ -58,9 +58,45 @@ const schema = {
       </div>
     </nav>
   </aside></div>
-  {guides.length > 0 && <nav class="related-section" aria-label="所属专题"><h2>继续按专题阅读</h2>{guides.map((topic) => <p><a class="text-link" href={`/topics/${topic.slug}/`}>{topic.name}<ArrowUpRight size={17} /></a>：{topic.description}</p>)}</nav>}
+  {guides.length > 0 && (
+    <nav class="related-section" aria-label="所属专题">
+      <h2>继续按专题阅读</h2>
+      {guides.map((topic) => (
+        <a class="article-topic-link" href={`/topics/${topic.slug}/`}>
+          <span class="article-topic-name">{topic.name}<ArrowUpRight size={17} aria-hidden="true" /></span>
+          <span class="article-topic-description">{topic.description}</span>
+        </a>
+      ))}
+    </nav>
+  )}
   <section class="related-section"><div class="section-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>接着读一篇<span class="heading-dot">.</span></h2></div><a href="/articles/" class="text-link">全部文章<ArrowUpRight size={17} /></a></div><div class="posts-grid">{related.map((item) => <PostCard post={item} />)}</div></section></div>
 </BaseLayout>
+<style>
+  .article-topic-link {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.7;
+  }
+
+  .article-topic-link:hover .article-topic-description {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .article-topic-name {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-inline-end: 8px;
+    color: var(--green);
+    font-weight: 600;
+  }
+
+  .article-topic-description {
+    color: var(--muted);
+  }
+</style>
 <script>
   import { trackEvent } from '../../lib/analytics';
   const copyLink = document.querySelector<HTMLButtonElement>('#copy-link');

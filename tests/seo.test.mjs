@@ -81,7 +81,14 @@ test('curated topic hubs and member articles link to each other in static HTML',
     }
     for (const article of articles) {
       assert.ok(page(`/topics/${slug}/`).includes(`href="/articles/${article}/"`), `${slug} -> ${article}`);
-      assert.ok(page(`/articles/${article}/`).includes(`href="/topics/${slug}/"`), `${article} -> ${slug}`);
+      const html = parse(page(`/articles/${article}/`));
+      const [guide] = elements(html, (node) => node.tagName === 'nav' && attr(node, 'aria-label') === '所属专题');
+      const links = elements(guide, (node) => node.tagName === 'a' && attr(node, 'href') === `/topics/${slug}/`);
+      assert.equal(links.length, 1, `${article} -> ${slug}`);
+      for (const className of ['article-topic-name', 'article-topic-description']) {
+        const [part] = elements(links[0], (node) => attr(node, 'class')?.split(/\s+/).includes(className));
+        assert.ok(textContent(part).trim(), `${article}: ${className} must be inside the link`);
+      }
     }
   }
 });
@@ -89,7 +96,8 @@ test('curated topic hubs and member articles link to each other in static HTML',
 test('technical articles keep their editorial titles and use separate search metadata', () => {
   const html = page('/articles/local-voice-cloning/');
   assert.match(html, /<title>Qwen3-TTS 与 ZipVoice 本地部署：Windows i5 纯 CPU 声音克隆实测 · AICookCode<\/title>/);
-  assert.match(html, /<h1>普通笔记本本地声音克隆：Qwen3-TTS 与 ZipVoice 实战指南<\/h1>/);
+  const [heading] = elements(parse(html), (node) => node.tagName === 'h1');
+  assert.equal(textContent(heading), '普通笔记本本地声音克隆：Qwen3-TTS 与 ZipVoice 实战指南');
   assert.match(html, /"@type":\["BlogPosting","TechArticle"\]/);
   const sequence = html.match(/<nav class="reading-path"[^>]*>[\s\S]*?<\/nav>/)?.[0] ?? '';
   assert.match(sequence, /href="\/articles\/ai-talking-avatar\/"/);
@@ -165,6 +173,31 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
   for (const path of retired) {
     assert.ok(!published.includes(path), path);
     assert.ok(!existsSync(new URL(path.slice(1) + 'index.html', root)), path);
+  }
+});
+
+test('retired WorkBuddy and ClipForge articles permanently redirect to published topics', () => {
+  const redirects = read('_redirects').split(/\r?\n/).map((line) => line.trim().split(/\s+/));
+  for (const [slug, destination] of [
+    ['workbuddy-5-settings', '/topics/workbuddy/'],
+    ['clipforge-ai-short-video', '/topics/ai/'],
+  ]) {
+    const url = articleUrl(slug);
+    assert.deepEqual(redirects.filter(([source]) => source === url), [[url, destination, '301']]);
+    assert.ok(page(destination), destination);
+  }
+});
+
+test('both avatar tutorials recommend local voice cloning in the related articles section', () => {
+  const destination = articleUrl('local-voice-cloning');
+  const isLink = (node) => node.tagName === 'a' && attr(node, 'href') === destination;
+  for (const slug of ['ai-talking-avatar', 'open-avatar-studio']) {
+    const html = parse(page(articleUrl(slug)));
+    const [body] = elements(html, (node) => attr(node, 'data-article-id') === slug);
+    const [related] = elements(html, (node) => node.tagName === 'section' && attr(node, 'class') === 'related-section');
+    assert.equal(elements(body, isLink).length, 0, slug);
+    assert.ok(cards(related).some((card) => card.id === 'local-voice-cloning'), slug);
+    assert.ok(elements(related, isLink).some((link) => attr(link, 'aria-hidden') !== 'true'), slug);
   }
 });
 
