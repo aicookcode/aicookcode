@@ -1,18 +1,16 @@
-﻿# Keep the unused SVG path compatible; ICO and PNG are served directly.
+# Keep the unused SVG path compatible; ICO and PNG are served directly.
 /favicon.svg /favicon.png 301
 
 # Consolidated tutorials and retired single-article topic.
 /articles/kaggle-gpu-talking-avatar/ /articles/open-avatar-studio/ 301
 /topics/ui-assets/ /articles/ui-assets-skill/ 301
 
-# High-traffic deleted articles (Redirected to most relevant existing articles/topics)
-/articles/ai-tutor-kids/ /topics/ai/ 301
+# High-traffic deleted article with a dedicated product hub (not a generic category).
 /articles/workbuddy-5-settings/ /topics/workbuddy/ 301
 
-# Additional moderate impression deleted articles (Redirected to relevant topics)
-/articles/ai-prompt-workflow/ /topics/ai/ 301
-/articles/architecture-diagram-skill/ /topics/tools/ 301
-/articles/claude-feishu-integration/ /topics/github/ 301
-/articles/clipforge-ai-short-video/ /topics/ai/ 301
-/articles/stanford-cs329z-ai-agents/ /topics/ai/ 301
+# Deleted articles without an equivalent replacement (e.g. ai-tutor-kids,
+# clipforge-ai-short-video, ai-prompt-workflow, architecture-diagram-skill,
+# claude-feishu-integration, stanford-cs329z-ai-agents) intentionally return 404
+# instead of 301 redirecting to broad category pages (/topics/ai/, /topics/tools/,
+# /topics/github/) to avoid Soft 404 signals.
 

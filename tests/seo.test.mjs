@@ -176,16 +176,39 @@ test('article routes, archive, search, RSS and sitemap contain the same publishe
   }
 });
 
-test('retired WorkBuddy and ClipForge articles permanently redirect to published topics', () => {
-  const redirects = read('_redirects').split(/\r?\n/).map((line) => line.trim().split(/\s+/));
+test('retired articles only 301 to equivalent articles or dedicated product hubs, never broad categories', () => {
+  const redirects = read('_redirects')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => line.split(/\s+/));
   for (const [slug, destination] of [
+    ['kaggle-gpu-talking-avatar', '/articles/open-avatar-studio/'],
     ['workbuddy-5-settings', '/topics/workbuddy/'],
-    ['clipforge-ai-short-video', '/topics/ai/'],
   ]) {
     const url = articleUrl(slug);
     assert.deepEqual(redirects.filter(([source]) => source === url), [[url, destination, '301']]);
     assert.ok(page(destination), destination);
   }
+  for (const slug of [
+    'ai-tutor-kids',
+    'ai-prompt-workflow',
+    'architecture-diagram-skill',
+    'claude-feishu-integration',
+    'clipforge-ai-short-video',
+    'stanford-cs329z-ai-agents',
+  ]) {
+    const url = articleUrl(slug);
+    assert.deepEqual(redirects.filter(([source]) => source === url), [], `${url} should return 404 instead of redirecting to a broad category`);
+  }
+});
+
+test('workbuddy-mini-program-launch uses CTR-focused seoTitle and TechArticle metadata', () => {
+  const html = page('/articles/workbuddy-mini-program-launch/');
+  assert.match(html, /<title>WorkBuddy 微信小程序上线发布流程：真机调试、体验版、备案与提审 · AICookCode<\/title>/);
+  const [heading] = elements(parse(html), (node) => node.tagName === 'h1');
+  assert.equal(textContent(heading), 'WorkBuddy 微信小程序上线指南：真机测试、体验版与审核发布');
+  assert.match(html, /"@type":\["BlogPosting","TechArticle"\]/);
 });
 
 test('both avatar tutorials recommend local voice cloning in the related articles section', () => {

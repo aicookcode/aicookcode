@@ -1,9 +1,11 @@
 ---
 visible: true
 title: "WorkBuddy 微信小程序上线指南：真机测试、体验版与审核发布"
-description: "详解 WorkBuddy 小程序开发后的真机测试、体验版权限申请、上传代码与提审发布全流程。"
+seoTitle: "WorkBuddy 微信小程序上线发布流程：真机调试、体验版、备案与提审"
+technical: true
+description: "手把手带你完成 WorkBuddy 微信小程序上线全流程：涵盖微信开发者工具真机预览与调试、修改真实 AppID 上传代码、体验版扫码权限配置、小程序备案及提交审核发布，附完整操作截图与避坑要点。"
 pubDate: 2026-08-24T00:00:00+08:00
-updatedDate: 2026-09-24T12:00:00+08:00
+updatedDate: 2026-12-14T12:00:00+08:00
 category: "AI 应用"
 tags: ["WorkBuddy", "微信小程序", "小程序发布", "AI 编程"]
 cover: "/media/workbuddy-mini-program-launch/cover.jpg"
