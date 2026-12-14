@@ -182,12 +182,15 @@ test('retired articles only 301 to equivalent articles or dedicated product hubs
     .map((line) => line.trim())
     .filter((line) => line && !line.startsWith('#'))
     .map((line) => line.split(/\s+/));
-  for (const [slug, destination] of [
-    ['kaggle-gpu-talking-avatar', '/articles/open-avatar-studio/'],
-    ['workbuddy-5-settings', '/topics/workbuddy/'],
+  for (const [source, destination] of [
+    ['/articles/kaggle-gpu-talking-avatar', '/articles/open-avatar-studio/'],
+    ['/articles/kaggle-gpu-talking-avatar/', '/articles/open-avatar-studio/'],
+    ['/topics/ui-assets', '/articles/ui-assets-skill/'],
+    ['/topics/ui-assets/', '/articles/ui-assets-skill/'],
+    ['/articles/workbuddy-5-settings', '/topics/workbuddy/'],
+    ['/articles/workbuddy-5-settings/', '/topics/workbuddy/'],
   ]) {
-    const url = articleUrl(slug);
-    assert.deepEqual(redirects.filter(([source]) => source === url), [[url, destination, '301']]);
+    assert.deepEqual(redirects.filter(([from]) => from === source), [[source, destination, '301']]);
     assert.ok(page(destination), destination);
   }
   for (const slug of [

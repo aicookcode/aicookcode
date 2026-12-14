@@ -2,10 +2,13 @@
 /favicon.svg /favicon.png 301
 
 # Consolidated tutorials and retired single-article topic.
+/articles/kaggle-gpu-talking-avatar /articles/open-avatar-studio/ 301
 /articles/kaggle-gpu-talking-avatar/ /articles/open-avatar-studio/ 301
+/topics/ui-assets /articles/ui-assets-skill/ 301
 /topics/ui-assets/ /articles/ui-assets-skill/ 301
 
 # High-traffic deleted article with a dedicated product hub (not a generic category).
+/articles/workbuddy-5-settings /topics/workbuddy/ 301
 /articles/workbuddy-5-settings/ /topics/workbuddy/ 301
 
 # Deleted articles without an equivalent replacement (e.g. ai-tutor-kids,
