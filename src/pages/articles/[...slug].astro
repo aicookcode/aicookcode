@@ -48,6 +48,14 @@ const schema = {
   <Fragment slot="head"><script is:inline type="application/ld+json" set:html={JSON.stringify(schema).replaceAll('<', '\\u003c')} /><meta property="article:published_time" content={post.data.pubDate.toISOString()} />{post.data.updatedDate && <meta property="article:modified_time" content={post.data.updatedDate.toISOString()} />}</Fragment>
   <div class="reading-progress" aria-hidden="true"></div>
   <a class="article-back-top is-hidden" href="#top" aria-label="回到顶部" title="回到顶部"><ArrowUp size={18} stroke-width={2.25} /></a>
+  <aside class="article-side-ad" aria-label="广告">
+    <!-- BEGIN AADS AD UNIT 2465905 -->
+    <div id="frame" style="width: 100%;margin: auto;position: relative; z-index: 99998;">
+      <iframe data-aa='2465905' src='//acceptable.a-ads.com/2465905/?size=Adaptive'
+        style='border:0; padding:0; width:70%; height:auto; overflow:hidden;display: block;margin: auto'></iframe>
+    </div>
+    <!-- END AADS AD UNIT 2465905 -->
+  </aside>
   <div class="container article-page"><header class="article-header"><a class="back-link" href="/articles/"><ArrowLeft size={16} />全部文章</a><a class="article-category" href={`/topics/${categorySlug(post.data.category)}/`}>{post.data.category}</a><h1>{post.data.title}</h1><p class="article-description">{post.data.description}</p><div class="article-meta"><span class="author-avatar"><CodeXml size={17} /></span><span>{site.author}</span><span class="small-dot"></span><time datetime={post.data.pubDate.toISOString()}><CalendarDays size={14} />{dateLabel(post.data.pubDate)}</time><span><Clock3 size={14} />{readMinutes(post)} 分钟阅读</span></div></header>
   <div class="article-body-layout"><article class="prose article-prose"><div data-article-content data-article-id={post.id}><Content /></div><ReadingPath post={post} posts={all} />{post.data.updatedDate && <p class="updated-date">内容更新：<time datetime={post.data.updatedDate.toISOString()}>{dateLabel(post.data.updatedDate)}</time></p>}<AuthorCard /><ContactChannels kicker="KEEP IN TOUCH" title="继续保持连接" description="如果这篇文章对你有帮助，可以用下面的方式继续关注。" /><div class="article-end"></div><div class="article-tags"><span>本文标签</span>{post.data.tags.map((tag) => <span class="article-tag">#{tag}</span>)}</div><div class="article-share"><span id="share-status" role="status">把这篇笔记分享给同样好奇的人。</span><button class="button button-outline" id="copy-link"><Link size={15} />复制链接</button></div></article>
   <aside class="article-sidebar">
@@ -72,6 +80,25 @@ const schema = {
   <section class="related-section"><div class="section-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>接着读一篇<span class="heading-dot">.</span></h2></div><a href="/articles/" class="text-link">全部文章<ArrowUpRight size={17} /></a></div><div class="posts-grid">{related.map((item) => <PostCard post={item} />)}</div></section></div>
 </BaseLayout>
 <style>
+  .article-side-ad {
+    display: none;
+  }
+
+  @media (min-width: 1500px) {
+    .article-side-ad {
+      display: block;
+      position: fixed;
+      top: 115px;
+      left: calc(50% + 517px + 40px);
+      width: min(300px, calc(50% - 517px - 80px));
+      z-index: 40;
+    }
+
+    .article-side-ad iframe {
+      min-height: 250px;
+    }
+  }
+
   .article-topic-link {
     display: block;
     margin-top: 4px;
