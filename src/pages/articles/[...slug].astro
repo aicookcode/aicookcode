@@ -83,29 +83,32 @@ const schema = {
   <section class="related-section"><div class="section-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>接着读一篇<span class="heading-dot">.</span></h2></div><a href="/articles/" class="text-link">全部文章<ArrowUpRight size={17} /></a></div><div class="posts-grid">{related.map((item) => <PostCard post={item} />)}</div></section></div>
 </BaseLayout>
 <style>
-  /* 手机端 (<768px)：文章标题栏与“本篇目录”之间，Slim 横幅不挤占首屏 */
+  /* 手机端 (< 768px)：位于标题栏与目录之间，带轻量卡片边框兜底 */
   .article-ad-slot {
     display: block;
     width: 100%;
     height: 90px;
     margin: 16px 0 20px;
+    border: 1px solid rgba(23, 99, 79, 0.12);
+    border-radius: 8px;
+    background-color: rgba(23, 99, 79, 0.02);
     overflow: hidden;
   }
 
-  /* 13/14寸笔记本与平板 (768px~1499px)：文章头部标准 728x90 通栏，与正文左对齐 */
+  /* 13/14寸笔记本与平板 (768px ~ 1499px)：强制靠左对齐正文栏 (740px) */
   @media (width >= 768px) {
     .article-ad-slot {
-      max-width: 728px;
+      max-width: 740px;
       height: 90px;
-      margin: 20px 0 24px;
+      margin: 20px auto 24px 0;
     }
   }
 
-  /* 超宽屏 (>=1500px)：自动悬浮到目录侧边栏右侧，撑满 300x250 标准矩形 */
+  /* 超宽屏 (>= 1500px)：悬浮到目录侧边栏右侧，与“本篇目录”平齐 */
   @media (width >= 1500px) {
     .article-ad-slot {
       position: fixed;
-      top: 115px;
+      top: 270px;
       left: calc(50% + 557px);
       width: min(300px, 50% - 597px);
       max-width: 300px;
