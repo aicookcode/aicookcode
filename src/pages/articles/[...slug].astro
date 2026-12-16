@@ -49,7 +49,7 @@ const schema = {
   <div class="reading-progress" aria-hidden="true"></div>
   <a class="article-back-top is-hidden" href="#top" aria-label="回到顶部" title="回到顶部"><ArrowUp size={18} stroke-width={2.25} /></a>
   <div class="container article-page"><header class="article-header"><a class="back-link" href="/articles/"><ArrowLeft size={16} />全部文章</a><a class="article-category" href={`/topics/${categorySlug(post.data.category)}/`}>{post.data.category}</a><h1>{post.data.title}</h1><p class="article-description">{post.data.description}</p><div class="article-meta"><span class="author-avatar"><CodeXml size={17} /></span><span>{site.author}</span><span class="small-dot"></span><time datetime={post.data.pubDate.toISOString()}><CalendarDays size={14} />{dateLabel(post.data.pubDate)}</time><span><Clock3 size={14} />{readMinutes(post)} 分钟阅读</span></div></header>
-  <aside class="article-ad-slot" aria-label="广告">
+  <div class="article-body-layout"><article class="prose article-prose"><aside class="article-ad-slot" aria-label="广告">
     <!-- BEGIN AADS AD UNIT 2465905 -->
     <div id="frame" style="width: 100%; height: 100%; margin: auto; position: relative;">
       <iframe
@@ -59,8 +59,7 @@ const schema = {
       ></iframe>
     </div>
     <!-- END AADS AD UNIT 2465905 -->
-  </aside>
-  <div class="article-body-layout"><article class="prose article-prose"><div data-article-content data-article-id={post.id}><Content /></div><ReadingPath post={post} posts={all} />{post.data.updatedDate && <p class="updated-date">内容更新：<time datetime={post.data.updatedDate.toISOString()}>{dateLabel(post.data.updatedDate)}</time></p>}<AuthorCard /><ContactChannels kicker="KEEP IN TOUCH" title="继续保持连接" description="如果这篇文章对你有帮助，可以用下面的方式继续关注。" /><div class="article-end"></div><div class="article-tags"><span>本文标签</span>{post.data.tags.map((tag) => <span class="article-tag">#{tag}</span>)}</div><div class="article-share"><span id="share-status" role="status">把这篇笔记分享给同样好奇的人。</span><button class="button button-outline" id="copy-link"><Link size={15} />复制链接</button></div></article>
+  </aside><div data-article-content data-article-id={post.id}><Content /></div><ReadingPath post={post} posts={all} />{post.data.updatedDate && <p class="updated-date">内容更新：<time datetime={post.data.updatedDate.toISOString()}>{dateLabel(post.data.updatedDate)}</time></p>}<AuthorCard /><ContactChannels kicker="KEEP IN TOUCH" title="继续保持连接" description="如果这篇文章对你有帮助，可以用下面的方式继续关注。" /><div class="article-end"></div><div class="article-tags"><span>本文标签</span>{post.data.tags.map((tag) => <span class="article-tag">#{tag}</span>)}</div><div class="article-share"><span id="share-status" role="status">把这篇笔记分享给同样好奇的人。</span><button class="button button-outline" id="copy-link"><Link size={15} />复制链接</button></div></article>
   <aside class="article-sidebar">
     <nav class="toc" aria-label="文章目录">
       <h2><List size={17} />本篇目录</h2>
@@ -83,28 +82,29 @@ const schema = {
   <section class="related-section"><div class="section-heading"><div><span class="eyebrow">KEEP EXPLORING</span><h2>接着读一篇<span class="heading-dot">.</span></h2></div><a href="/articles/" class="text-link">全部文章<ArrowUpRight size={17} /></a></div><div class="posts-grid">{related.map((item) => <PostCard post={item} />)}</div></section></div>
 </BaseLayout>
 <style>
-  /* 手机端 (< 768px)：位于标题栏与目录之间，带轻量卡片边框兜底 */
+  /* 手机端 (< 768px)：位于“本篇目录”与文章封面图/正文之间，左右与正文完全对齐 */
   .article-ad-slot {
     display: block;
     width: 100%;
     height: 90px;
-    margin: 16px 0 20px;
+    margin: 0 0 20px 0;
     border: 1px solid rgba(23, 99, 79, 0.12);
     border-radius: 8px;
     background-color: rgba(23, 99, 79, 0.02);
     overflow: hidden;
   }
 
-  /* 13/14寸笔记本与平板 (768px ~ 1499px)：强制靠左对齐正文栏 (740px) */
+  /* 笔记本与平板 (768px ~ 1499px)：直接占满 740px 正文栏宽度，与正文及引用框左右完全对齐 */
   @media (width >= 768px) {
     .article-ad-slot {
+      width: 100%;
       max-width: 740px;
       height: 90px;
-      margin: 20px auto 24px 0;
+      margin: 0 0 24px 0;
     }
   }
 
-  /* 超宽屏 (>= 1500px)：悬浮到目录侧边栏右侧，与“本篇目录”平齐 */
+  /* 超宽屏 (>= 1500px)：脱离文档流悬浮到“本篇目录”右侧，正文顶部不留空隙 */
   @media (width >= 1500px) {
     .article-ad-slot {
       position: fixed;
@@ -115,6 +115,10 @@ const schema = {
       height: 250px;
       margin: 0;
       z-index: 30;
+    }
+
+    .article-ad-slot + [data-article-content] {
+      margin-top: 0;
     }
   }
 
