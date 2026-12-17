@@ -66,6 +66,18 @@ export default defineConfig({
       return lastmod ? { ...item, lastmod } : item;
     },
   }), optimizeImages()],
+  server: {
+    host: '0.0.0.0',
+    port: 3000,
+  },
+  vite: {
+    server: {
+      allowedHosts: true,
+    },
+    preview: {
+      allowedHosts: true,
+    },
+  },
   markdown: {
     shikiConfig: { theme: 'github-dark', wrap: false },
   },
