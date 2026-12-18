@@ -17,3 +17,27 @@
 # instead of 301 redirecting to broad category pages (/topics/ai/, /topics/tools/,
 # /topics/github/) to avoid Soft 404 signals.
 
+# AI 与开发工具（9 条）
+/go/elevenlabs  https://try.elevenlabs.io/aicookcode  302
+/go/opusclip    https://tolt.link/aicookcode  302
+/go/submagic    https://submagic.co/?via=aicookcode  302
+/go/bolt        https://bolt.cello.so/AL89T9YFVYq  302
+/go/make        https://www.make.com/en/register?pc=aicookcode  302
+/go/invideo     https://invideo.sjv.io/en6PrQ  302
+/go/fishaudio   https://fish.audio/?fpr=aicookcode  302
+/go/firecrawl   https://firecrawl.link/aicookcode  302
+/go/apify       https://www.apify.com?fpr=aicookcode  302
+
+# 云主机与开发者基建（5 条）
+/go/vultr       https://www.vultr.com/?ref=9942343-9J  302
+/go/vastai      https://cloud.vast.ai/?ref_id=916712  302
+/go/runpod      https://runpod.io?ref=700ug099  302
+/go/racknerd    https://my.racknerd.com/aff.php?aff=22988  302
+/go/railway     https://railway.com/?referralCode=aicookcode  302
+
+# 域名、教育与国内云（5 条）
+/go/scraperapi  https://www.scraperapi.com/?fp_ref=he33t2  302
+/go/tencent     https://curl.qcloud.com/WaRMWY0G  302
+/go/aliyun      https://www.aliyun.com/minisite/goods?userCode=q3eum4y4  302
+/go/namecheap   https://namecheap.pxf.io/gR2kAX  302
+/go/udemy       https://trk.udemy.com/L0QDv3  302
