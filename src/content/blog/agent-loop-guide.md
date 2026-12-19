@@ -138,6 +138,8 @@ featuredOrder: 4
 
 在普通聊天中要求模型“循环”，只是在当前对话里组织多轮检查，并不自动获得后台定时运行、文件访问或外部工具权限。需要持续运行时，还要有真实的执行环境、状态记录和中断机制。模型的自查也不是独立证据：能用原文、人工答案或程序检查的部分，应优先用这些方法验证。
 
+想快速给自己的 Agent 做出可交互前端界面，可直接用 <a href="/go/bolt" rel="nofollow sponsored" target="_blank">Bolt.new AI 全栈生成平台</a>（通过本链接注册享首 3 个月 8 折优惠）；如果你的场景偏业务流程串联、不想从零写循环与重试逻辑，也可以直接用 <a href="/go/make" rel="nofollow sponsored" target="_blank">Make 可视化自动化工作流</a> 拖拽编排。
+
 ## 怎样判断第二轮是否真的比第一轮好
 
 每轮保留“输入、结果、未通过项、修改动作”，不要只保留最终输出。以会议待办提取为例：第一轮补写了原文没有的负责人，第二轮必须检查同一条原文，并验证负责人恢复为空；仅把语气改得更肯定不算通过。
@@ -145,6 +147,8 @@ featuredOrder: 4
 准备一条明确待办、一条没有负责人的待办和一段没有待办的文字，固定三条输入再比较两轮输出。只有第二轮修正了原错误、也没有破坏原本正确的样例，才接受这次改动。
 
 做网页采集时，验证条件应是可回到源页面核对的字段；读取资料时应区分正文、摘要和字幕。
+
+如果为 Agent 接入实时联网抓取与 MCP 工具（Tool Use），直接用普通 HTTP 请求抓取动态网页极易遭遇反爬并撑爆上下文 Token。强烈推荐将网页读取 Tool 接入 <a href="/go/firecrawl" rel="nofollow sponsored" target="_blank">Firecrawl 网页转 Markdown API</a>，直接输出干净结构化正文供模型推理；若需现成 MCP Server 或垂直平台采集能力，可直接调用 <a href="/go/apify" rel="nofollow sponsored" target="_blank">Apify AI Agent &amp; MCP 工具市场</a>（16.5 万+ 现成 Actors）。
 
 ## 5. 日常实用小Loop例子
 
@@ -166,3 +170,5 @@ featuredOrder: 4
 Loop不是复杂技术，而是“把AI从工具变成伙伴”的思维转变。大部分人不需要工程级Loop，掌握轻量版 + 结构化Prompt，就能大幅提升效率。关键是**明确目标 + 可验证标准 + 允许迭代**。
 
 从今天开始，试试上面模板写一篇文章、做一个计划。你会发现AI不再是“问答机”，而是能自己干活的助手。
+
+想系统学习多智能体编排与工程落地，可趁特惠查看 <a href="/go/udemy" rel="nofollow sponsored" target="_blank">Udemy AI Agent 开发实战课程</a>。偏爱高效图文与在线沙盒演练的开发者，可以直接体验 <a href="/go/educative" rel="nofollow sponsored" target="_blank">Educative.io AI 工程与系统设计交互课</a>（浏览器内置代码环境，适合边看边写 Agent 架构）。

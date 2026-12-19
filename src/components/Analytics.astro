@@ -31,7 +31,42 @@
     const url = new URL(link.href);
     if (!['http:', 'https:', 'mailto:'].includes(url.protocol)) return;
     const extension = url.pathname.match(/\.([a-z0-9]+)$/i)?.[1]?.toLowerCase();
-    if (extension && ['zip', 'pdf', 'mp4', 'mp3', 'wav', 'docx', 'xlsx', 'csv'].includes(extension)) {
+    if (url.origin === location.origin && url.pathname.startsWith('/go/')) {
+      const affiliateSlug = url.pathname.replace(/^\/go\//, '').split('/')[0];
+      if (!affiliateSlug) return;
+      let linkPosition = link.dataset?.pos;
+      if (!linkPosition) {
+        const matchesAncestor = (selector: string) => {
+          const ancestor = link.closest?.(selector);
+          return Boolean(ancestor && ancestor !== link);
+        };
+        if (matchesAncestor('table')) linkPosition = 'table';
+        else if (matchesAncestor('aside')) linkPosition = 'aside';
+        else {
+          const articleEl = link.closest?.('[data-article-content]');
+          if (
+            articleEl &&
+            articleEl !== link &&
+            typeof articleEl.getBoundingClientRect === 'function' &&
+            typeof link.getBoundingClientRect === 'function'
+          ) {
+            const aRect = articleEl.getBoundingClientRect();
+            const lRect = link.getBoundingClientRect();
+            const ratio = aRect.height > 0 ? (lRect.top - aRect.top) / aRect.height : 0;
+            linkPosition = ratio < 0.3 ? 'top' : ratio < 0.75 ? 'middle' : 'bottom';
+          } else {
+            linkPosition = 'other';
+          }
+        }
+      }
+      trackEvent('affiliate_click', {
+        affiliate_slug: affiliateSlug,
+        article_path: location.pathname,
+        link_text: (link.textContent ?? '').trim().slice(0, 60),
+        link_position: linkPosition,
+        transport_type: 'beacon',
+      });
+    } else if (extension && ['zip', 'pdf', 'mp4', 'mp3', 'wav', 'docx', 'xlsx', 'csv'].includes(extension)) {
       // This is a click intent, not proof that a download completed. Do not duplicate GA4 file_download.
       trackEvent('asset_download_click', { file_extension: extension, link_domain: url.hostname });
     } else if (url.origin === location.origin && url.pathname === '/rss.xml') {

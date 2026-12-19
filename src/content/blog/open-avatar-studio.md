@@ -47,6 +47,8 @@ Kaggle 是 Google 旗下的数据科学与机器学习平台。对于普通用�
 
 此前实测账号的 GPU 额度为每周 30 小时，实际可用额度、设备类型和使用限制以当前账号页面为准。GPU 会话运行期间会消耗额度，建议先准备素材和配置，确实需要推理时再启用 GPU；保存并检查成片后，及时停止不再使用的会话。关闭浏览器页面不等于停止任务。
 
+Kaggle 免费 GPU 每周限额 30 小时且容易排队断连。若需要稳定跑长视频或批量导出，建议直接切到 <a href="/go/runpod" rel="nofollow sponsored" target="_blank">RunPod GPU Pod</a>，按分钟计费且支持一键拉取预配镜像。
+
 ### Notebook、Datasets 和 Models
 
 完成注册和验证后，如何在 Kaggle 上运行 AI 模型呢？我们主要会用到 Notebook、Datasets 和 Models 这三部分。
@@ -86,6 +88,8 @@ Kaggle 是 Google 旗下的数据科学与机器学习平台。对于普通用�
 
 - **使用已有口播音频。** 音频至少 1 秒，可以用 WAV 格式。
 - **根据口播文案生成语音。** 将数字人要说的**口播文案**保存为 TXT 文件，再准备一段 1–30 秒的**参考录音**，供模型参考音色。如果有与参考录音逐字对应的转写，也可以另存为 TXT 文件一并上传。
+
+想要更自然的口播驱动音频，中文推荐先在 <a href="/go/fishaudio" rel="nofollow sponsored" target="_blank">Fish Audio</a> 克隆专属声线，英文或海外口播可直接用 <a href="/go/elevenlabs" rel="nofollow sponsored" target="_blank">ElevenLabs</a>（新账号含免费字符额度，足够跑通全流程）。
 
 确认有权使用这些素材后，在 Kaggle 打开 **Datasets → New Dataset**，上传文件并以 **Private** 保存。数据集可以命名为 `my-avatar`。我把参考录音和对应的转写单独放在另一个私有数据集 `my-avatar-reference` 中，方便后续任务复用。
 
@@ -333,5 +337,7 @@ STAGE3_ASSEMBLE_FINAL = True
 ## 3. 写在最后
 
 第一次用自己的素材，可以先跑一小段。下载后，从头看一遍，听听台词有没有漏读，再看看口型有没有跟上、背景稳不稳。确认照片和录音合适后，再用同一套配置跑完整的口播。
+
+本地跑通后如需公网访问交互界面或分享给团队测试，可将轻量 Web 前端托管在 <a href="/go/railway" rel="nofollow sponsored" target="_blank">Railway 云平台</a>（新用户含 $20 试用额度，支持 Git 一键自动部署）。
 
 遇到问题，欢迎到「AI煮代码汤」公众号原文下留言。 [前往公众号原文留言](https://mp.weixin.qq.com/s/ZmhCcXVwxmMcBhttwTDRqw)

@@ -80,6 +80,8 @@ coverAlt: "AI 文本处理流程：输入文本、模型处理、结构化结果
 
 服务端接口还有一个好处：所有校验和计费逻辑都收敛在一个地方。以后要加登录、加额度、换模型，改的都是这一个接口，前端不用动。
 
+AI 应用常包含长耗时流式推理或异步任务，易触发 Serverless 超时。推荐将后端与数据库统一托管在 <a href="/go/railway" rel="nofollow sponsored" target="_blank">Railway</a>（新客 $20 试用额度，自动扩缩容）；若需要独占高配主机或云 GPU 节点，可通过 <a href="/go/vultr" rel="nofollow sponsored" target="_blank">Vultr</a> 绑卡领 $300 30 天测试额度。
+
 ## 提示词也要版本管理
 
 提示词是应用逻辑的一部分，改了提示词就等于改了代码，应该享受同样的待遇：进版本控制、写清楚改了什么、能回滚。
@@ -144,6 +146,8 @@ coverAlt: "AI 文本处理流程：输入文本、模型处理、结构化结果
 
 把这些做好，你得到的就不只是一个演示页面，而是一个可以继续迭代的小应用。
 
+上线前也别忘了核对独立域名 DNS 解析与免费隐私保护设置。尚未注册域名的独立开发者推荐在 <a href="/go/namecheap" rel="nofollow sponsored" target="_blank">Namecheap</a> 购入，首年透明且默认免费送 WHOIS 隐私保护；追求更低首年注册价的独立开发者，也可直接对比同系的 <a href="/go/spaceship" rel="nofollow sponsored" target="_blank">Spaceship</a>。如果上线前还缺营销落地页或内部运营面板，可用 <a href="/go/bolt" rel="nofollow sponsored" target="_blank">Bolt.new</a> 快速生成并导出代码（通过本入口享首 3 个月 8 折）。
+
 ## 上线之后：从 MVP 到迭代
 
 第一个版本的目标是「有人用、能跑通」。上线后按这个顺序迭代：先看用量数据，找到最常用的路径；再看失败日志，找到最痛的边界情况；最后才考虑加新功能。
@@ -151,3 +155,5 @@ coverAlt: "AI 文本处理流程：输入文本、模型处理、结构化结果
 「文本转待办」跑顺之后，自然的下一步可能是：保存历史记录、一键导出到日历、按项目分组。每一个新功能都重复这篇笔记的流程：一句话需求、成本估算、输出契约、失败状态、样例验证。流程走得越熟，下一个应用做得越快。
 
 下一步可以阅读 [环境变量与密钥管理](/articles/environment-variables/)，先把配置边界建立起来。
+
+想把这份上线清单背后的高可用架构与容错模式吃透，推荐配合 <a href="/go/educative" rel="nofollow sponsored" target="_blank">Educative.io 现代系统设计交互课</a> 进行实战复盘。

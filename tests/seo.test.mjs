@@ -26,10 +26,23 @@ test('public pages have a single self canonical and allow indexing; 404 remains 
 });
 
 test('every rendered internal anchor resolves to an actual page or public file', () => {
+  const goRedirects = new Set(
+    read('_redirects')
+      .split(/\r?\n/)
+      .map((line) => line.trim())
+      .filter((line) => line && !line.startsWith('#'))
+      .map((line) => line.split(/\s+/))
+      .filter(([from, , status]) => from?.startsWith('/go/') && status === '302')
+      .map(([from]) => from),
+  );
   for (const { path, html } of pages) {
     for (const [, href] of html.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
       const url = new URL(href.replaceAll('&amp;', '&'), site + path);
       if (url.origin !== site || !['http:', 'https:'].includes(url.protocol)) continue;
+      if (url.pathname.startsWith('/go/')) {
+        assert.ok(goRedirects.has(url.pathname), `${path} -> missing /go/* 302 rule for ${href}`);
+        continue;
+      }
       const target = decodeURIComponent(url.pathname).slice(1);
       assert.ok(existsSync(new URL(target, root)) || existsSync(new URL(join(target, 'index.html').replaceAll('\\', '/'), root)), `${path} -> ${href}`);
       assert.ok(!url.pathname.startsWith('/tags/'), `${path} links to retired tag ${href}`);
@@ -264,4 +277,38 @@ test('the built home and article pages include the analytics bootstrap in the he
   assert.ok(headers.includes('https://:project.pages.dev/*\n  X-Robots-Tag: noindex'));
   assert.ok(headers.includes('https://:version.:project.pages.dev/*\n  X-Robots-Tag: noindex'));
   assert.doesNotMatch(headers, /https:\/\/aicookcode\.com\/\*\s+X-Robots-Tag:\s*noindex/);
+});
+
+test('affiliate /go/* links are backed by 21 active 302 rules, use nofollow sponsored, and preserve A-ADS and disclosure', () => {
+  const goRules = read('_redirects')
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line && !line.startsWith('#'))
+    .map((line) => line.split(/\s+/))
+    .filter(([from]) => from?.startsWith('/go/'));
+  assert.equal(goRules.length, 21);
+  const goMap = new Map(goRules.map(([from, to, status]) => [from, { to, status }]));
+  for (const [from, { to, status }] of goMap) {
+    assert.equal(status, '302', from);
+    assert.match(to, /^https:\/\//, from);
+  }
+
+  const articlePages = pages.filter(({ path }) => path.startsWith('/articles/') && path !== '/articles/');
+  assert.ok(articlePages.length >= 15);
+  for (const { path, html } of articlePages) {
+    assert.match(html, /class="article-ad-slot"/, `${path} missing .article-ad-slot`);
+    assert.match(html, /2465905/, `${path} missing A-ADS unit #2465905`);
+    assert.match(html, /class="affiliate-disclosure"/, `${path} missing AffiliateDisclosure`);
+    const tree = parse(html);
+    const goLinks = elements(tree, (node) => node.tagName === 'a' && attr(node, 'href')?.startsWith('/go/'));
+    assert.ok(goLinks.length > 0, `${path} should include at least one /go/* affiliate link`);
+    for (const link of goLinks) {
+      const href = attr(link, 'href');
+      assert.ok(goMap.has(href), `${path} references unconfigured ${href}`);
+      const relTokens = (attr(link, 'rel') ?? '').split(/\s+/).filter(Boolean);
+      assert.ok(relTokens.includes('nofollow'), `${path} -> ${href} missing nofollow`);
+      assert.ok(relTokens.includes('sponsored'), `${path} -> ${href} missing sponsored`);
+      assert.equal(attr(link, 'target'), '_blank', `${path} -> ${href} missing target="_blank"`);
+    }
+  }
 });

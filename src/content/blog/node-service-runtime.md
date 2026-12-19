@@ -278,6 +278,8 @@ server.listen(3000, '127.0.0.1', () => {
 
 HTTP API 参考 [Node.js 官方文档](https://nodejs.org/api/http.html)。本机服务确认正常后，再按 [Nginx 与 systemd 部署流程](/articles/flight-price-deploy/) 把服务交给代理和进程管理器。
 
+若本地没有 Linux 测试机演练 systemd 与 pm2 进程守护，低成本练手首选 <a href="/go/racknerd" rel="nofollow sponsored" target="_blank">RackNerd 轻量 VPS</a>；高配生产集群可用 <a href="/go/vultr" rel="nofollow sponsored" target="_blank">Vultr 云服务器</a>（新客绑卡领 $300 30 天测试金）；如果希望彻底省去手配 Nginx、SSL 与进程守护，直接用 <a href="/go/railway" rel="nofollow sponsored" target="_blank">Railway</a> 一键部署 Node.js 服务（含 $20 试用额度）。
+
 ## 七、一句话把整件事串起来
 
 如果把整篇文章压缩成一句话，可以概括为：
@@ -285,3 +287,5 @@ HTTP API 参考 [Node.js 官方文档](https://nodejs.org/api/http.html)。本�
 > 当执行 `node app.js` 时，操作系统创建了一个 Node 进程；Node 初始化运行时后执行应用代码；如果代码里调用了 `listen(3000)`，Node 就会向操作系统注册一个监听端口；客户端发起 TCP 连接并发送 HTTP 请求后，操作系统通知 Node 读取数据；Node 再把原始字节解析成 `req/res`，执行应用逻辑，最后把响应写回客户端。
 
 这就是一个 Node 服务从启动到处理请求的核心主线。
+
+想系统补齐 Node.js 异步机制、容器化与生产排障，建议趁折扣直接刷一门高分实战课：<a href="/go/udemy" rel="nofollow sponsored" target="_blank">立即查看 Udemy Node.js 与后端运维热门课程</a>（单课常驻特惠，适合边看边练）。如果你更习惯**纯文字+浏览器内直接敲代码**、不想刷冗长视频，推荐用 <a href="/go/educative" rel="nofollow sponsored" target="_blank">Educative.io 交互式后端与系统设计课程</a> 系统补齐高并发架构与 Node.js 工程实践。

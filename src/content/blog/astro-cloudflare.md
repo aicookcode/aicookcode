@@ -85,6 +85,8 @@ draft: false
 
 ## 绑定自己的域名
 
+将 Astro 站点绑定到 Cloudflare Pages 前需先准备独立域名。推荐在 <a href="/go/namecheap" rel="nofollow sponsored" target="_blank">Namecheap 域名注册商</a> 购买，首年定价透明且永久免费送 WHOIS 隐私保护，后台改 Nameservers 指向 Cloudflare 非常顺畅。如果更追求极致低首年注册价与简洁现代后台，也可以选用 Namecheap 同系的新锐域名商 <a href="/go/spaceship" rel="nofollow sponsored" target="_blank">Spaceship 域名平台</a>（同样免费含隐私保护，配置 Cloudflare NS 极快）。
+
 Pages 部署成功后，先访问分配的 `pages.dev` 地址，确认页面和资源正常。
 
 再到这个 Pages 项目的「自定义域」中添加 `aicookcode.com`。**即使域名已经有 DNS 解析，也仍然需要在 Pages 项目里完成绑定。** 根域名用于 Pages 时，需要让对应域的名称服务器指向 Cloudflare；请以控制台的校验要求为准。
@@ -104,5 +106,7 @@ npm run preview
 类型检查和生产构建通过后，再用预览服务确认页面。检查标题、封面、代码块、内部链接和手机布局。
 
 本站仓库已准备相同的 GitHub Actions 检查。之后的日常写作流程就是：新增 Markdown → 本地检查 → 提交到 GitHub → 等待 Pages 自动部署。
+
+若后续给 Astro 开启服务端渲染或增加独立 API/数据库，不想折腾服务器运维可直接部署到 <a href="/go/railway" rel="nofollow sponsored" target="_blank">Railway</a>（新客含 $20 试用额度）；预算敏感、想长期低价持有一台 Linux 主机则推荐 <a href="/go/racknerd" rel="nofollow sponsored" target="_blank">RackNerd 高性价比 KVM VPS</a>。
 
 参考：[Astro 部署到 Cloudflare](https://docs.astro.build/en/guides/deploy/cloudflare/) · [Pages 自定义域名](https://developers.cloudflare.com/pages/configuration/custom-domains/)

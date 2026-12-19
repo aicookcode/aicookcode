@@ -126,6 +126,8 @@ https://api.githubcopilot.com/mcp/
 
 两份额度独立计算，并行开发效率直接拉满。
 
+如果你希望让 AI Agent 除了读写 GitHub 仓库外，还能直接抓取网页并转为干净的 Markdown 文档，可以配合 <a href="/go/firecrawl" rel="nofollow sponsored" target="_blank">Firecrawl</a>（支持官方 API 与 MCP 接入，新客可快速验证）；若需要现成的爬虫、自动化与多平台集成能力，也可以在 <a href="/go/apify" rel="nofollow sponsored" target="_blank">Apify</a> 市场直接调用超过 16.5 万个现成 Actors / MCP 工具。
+
 ## 四、常见报错排查 / FAQ
 
 ### 1. Redirect URI 不匹配或授权失败怎么办？
@@ -153,3 +155,5 @@ GitHub 出于安全考虑，关闭页面后无法再次查看旧的 Client secre
 把 Gemini 网页端通过自定义 MCP 接上 GitHub 之后，本地 IDE 和网页端就可以真正形成两条独立额度的开发线——一边本地联调测试，一边让网页端建分支、补文档、做 Code Review 或提 PR，整体节奏顺滑不少。
 
 如果你也在做 AI 辅助开发或小程序项目，可以顺便看看我之前的实战记录：[《WorkBuddy 微信小程序开发教程：从零拆解需求到模拟器运行》](/articles/workbuddy-mini-program-development/)。另外，文章开头提到的古诗词小程序 **诗魁令** 也在持续迭代中（Gemini 协助开发的新功能正在审核），如果你平时喜欢读诗，欢迎体验后反馈 bug、交互建议或你想看到的新功能。
+
+想把 GitHub 仓库变更串联到飞书、邮件或数据库通知？除了自己写脚本，也可以用 <a href="/go/make" rel="nofollow sponsored" target="_blank">Make</a> 可视化编排自动化工作流；如果需要快速生成配套的前端调试面板或演示 Demo，可以试试 <a href="/go/bolt" rel="nofollow sponsored" target="_blank">Bolt.new</a>（受邀可享首 3 个月 8 折）。

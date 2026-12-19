@@ -22,8 +22,20 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map(), br
   let focused = true;
   let top = 2000;
   class Element {
-    constructor(href) { this.href = href; }
-    closest() { return this; }
+    constructor(href, options = {}) {
+      this.href = href;
+      this.textContent = options.textContent ?? '';
+      this.dataset = options.dataset ?? {};
+      this._ancestors = options.ancestors ?? {};
+      this._rect = options.rect;
+    }
+    closest(selector) {
+      if (selector && selector !== 'a[href]') return this._ancestors[selector] ?? null;
+      return this;
+    }
+    getBoundingClientRect() {
+      return this._rect ?? { top: 0, height: 0 };
+    }
   }
   const content = { dataset: { articleId: 'agent-loop-guide' }, getBoundingClientRect: () => ({ top, height: 4000 }) };
   const document = {
@@ -66,7 +78,7 @@ function browser({ host = 'aicookcode.com', search = '', storage = new Map(), br
     show: () => { document.visibilityState = 'visible'; documentListeners.get('visibilitychange')?.(); },
     blur: () => { focused = false; windowListeners.get('blur')?.(); },
     focus: () => { focused = true; windowListeners.get('focus')?.(); },
-    click: (href) => documentListeners.get('click')?.({ target: new Element(href) }),
+    click: (href, options) => documentListeners.get('click')?.({ target: new Element(href, options) }),
   };
 }
 
@@ -161,4 +173,37 @@ test('outbound and asset click events avoid personal paths and distinguish downl
   assert.equal(visitor.events()[1][2].file_extension, 'mp4');
   assert.equal(visitor.events()[2][2].file_extension, 'pdf');
   assert.doesNotMatch(JSON.stringify(visitor.events()), /private|secret|token/);
+});
+
+test('affiliate /go/* clicks emit affiliate_click with slug, path, position and beacon transport, and respect opt-out', () => {
+  const visitor = browser();
+  const articleBox = { getBoundingClientRect: () => ({ top: 100, height: 1000 }) };
+  visitor.click('https://aicookcode.com/go/firecrawl', {
+    textContent: '  Firecrawl API  ',
+    ancestors: { '[data-article-content]': articleBox },
+    rect: { top: 200, height: 20 },
+  });
+  visitor.click('https://aicookcode.com/go/railway', {
+    textContent: 'Railway',
+    dataset: { pos: 'cta' },
+  });
+  visitor.click('https://aicookcode.com/go/aliyun', {
+    textContent: '阿里云',
+    ancestors: { table: {} },
+  });
+  assert.deepEqual(visitor.events().map((event) => event[1]), ['affiliate_click', 'affiliate_click', 'affiliate_click']);
+  assert.deepEqual({ ...visitor.events()[0][2] }, {
+    page_path: '/articles/agent-loop-guide/',
+    affiliate_slug: 'firecrawl',
+    article_path: '/articles/agent-loop-guide/',
+    link_text: 'Firecrawl API',
+    link_position: 'top',
+    transport_type: 'beacon',
+  });
+  assert.equal(visitor.events()[1][2].link_position, 'cta');
+  assert.equal(visitor.events()[2][2].link_position, 'table');
+
+  const disabled = browser({ search: '?analytics=off' });
+  disabled.click('https://aicookcode.com/go/firecrawl', { textContent: 'Firecrawl' });
+  assert.equal(disabled.events().length, 0);
 });

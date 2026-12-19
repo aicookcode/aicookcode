@@ -1,0 +1,36 @@
+---
+interface Props {
+  show?: boolean;
+}
+const { show = true } = Astro.props;
+---
+
+{show && (
+  <aside class="affiliate-disclosure" aria-label="合作链接声明">
+    <p>
+      <strong>声明</strong>：本文部分实战步骤与工具清单包含官方推荐合作链接。通过这些链接注册或购买服务不会增加您的任何额外费用（部分平台还可解锁新用户试用额度），所获分成将用于支持本站服务器运维与持续产出免费技术教程。
+    </p>
+  </aside>
+)}
+
+<style>
+  .affiliate-disclosure {
+    margin: 28px 0 24px;
+    padding: 14px 18px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface-soft);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .affiliate-disclosure p {
+    margin: 0;
+  }
+
+  .affiliate-disclosure strong {
+    color: var(--green);
+    font-weight: 600;
+  }
+</style>

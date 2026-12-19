@@ -285,6 +285,8 @@ opt.execution_mode = ort.ExecutionMode.ORT_SEQUENTIAL
 
 长任务会复用同一阶段已经安装的环境和模型文件缓存，模型推理子进程仍可能随单元或子段重新加载。资源通过固定的代码版本、模型版本及 SHA-256 校验来约束，辅助权重也按内容哈希复用。
 
+生产环境对显存带宽和冷启动极其敏感：重算力推理 Worker 建议部署在 <a href="/go/runpod" rel="nofollow sponsored" target="_blank">RunPod Serverless GPU</a> 以平衡闲置成本；前期做多卡型号基准压测时，则可以用 <a href="/go/vastai" rel="nofollow sponsored" target="_blank">Vast.ai</a> 低成本按小时对比不同显卡吞吐。
+
 ## 7. 长任务的检查点与断点恢复
 
 Notebook 按三个阶段推进。Cell 1 保存正式音轨与 Ditto 基础视频，Cell 2 保存眨眼计划、裁剪数据与眼部差值，Cell 3 将差值融合并编码。为支持断点恢复，第一次修复把检查点的保存粒度从整个阶段缩小到**每个阶段里的单个工作单元**。会话断开后，已提交的单元可以继续复用。
@@ -362,6 +364,8 @@ for i in range(done + 1, total_units + 1):
 正式版的测试覆盖了保音高变速、默认倍率下的音频处理、分片对齐和最终拼接。
 
 在 Kaggle 的免费 GPU 上，我多次跑通了从口播文案到成片的完整流程。生成约 **1 分钟**的视频，实测耗时约 **20 分钟**。
+
+如果后续要把前后端解耦并部署到生产环境，对于轻量级前端与信令转发网关，推荐直接交给 <a href="/go/railway" rel="nofollow sponsored" target="_blank">Railway</a> 一键托管（新客 $20 试用）；若需要全球多机房独立生产节点或自带云 GPU 集群，可在 <a href="/go/vultr" rel="nofollow sponsored" target="_blank">Vultr 云平台</a> 绑卡领取 $300 30 天测试额度进行压测部署。
 
 我把这套流程整理成一个可导入 Kaggle 的 Notebook，取名 **Open Avatar Studio**。
 

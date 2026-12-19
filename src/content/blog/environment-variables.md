@@ -100,6 +100,8 @@ git diff --staged
 
 在托管平台（Cloudflare Pages、Vercel、Netlify 等）设置变量后，根据平台要求重新部署。不要假设修改配置后，已经生成的静态文件会自动变化。大部分平台的流程是：改变量 → 触发重新部署 → 新构建读取新值。
 
+生产环境严禁通过 Git 或 FTP 上传明文 `.env`。托管部署推荐直接使用 <a href="/go/railway" rel="nofollow sponsored" target="_blank">Railway 加密环境变量面板</a> 实现开发/生产环境隔离（新客享 $20 试用额度）；自建 Linux 主机（如 <a href="/go/racknerd" rel="nofollow sponsored" target="_blank">RackNerd VPS</a>）则务必配合 systemd `EnvironmentFile` 并将文件权限锁死为 `600`。如果你的项目部署在国内云环境，建议结合 <a href="/go/aliyun" rel="nofollow sponsored" target="_blank">阿里云服务器与安全配置特惠入口</a>（新老用户均享活动价）配合凭据管家/安全组统一隔离敏感密钥。
+
 在 CI 里使用密钥时，用平台提供的 Secrets 功能，而不是把密钥写进 workflow 文件：
 
 ```yaml

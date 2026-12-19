@@ -122,6 +122,8 @@ coverAlt: "WorkBuddy 微信小程序上线阶段文章封面"
 
 ![小程序备案](/media/workbuddy-mini-program-launch/image-12.png)
 
+此外，如果小程序涉及自建后端接口，微信小程序正式发布要求所有后端域名必须是**已完成 ICP 备案的独立域名**并开启 **HTTPS（TLS 1.2+）**。尚未备齐域名和服务器的开发者，优先推荐通过 <a href="/go/aliyun" rel="nofollow sponsored" target="_blank">阿里云域名注册与免费备案通道</a>（新老用户均可享特惠，购指定时长服务器即送免费 ICP 备案服务码与 SSL 证书），或者通过 <a href="/go/tencent" rel="nofollow sponsored" target="_blank">腾讯云域名与建站特惠专区</a> 一站式购齐并按向导完成备案（通常 1–2 周内完成管局审核）。
+
 ### 微信认证
 
 微信认证不是所有小程序都必须完成的固定步骤。认证的小程序可以获得更多能力，具体可以查看平台相关内容。

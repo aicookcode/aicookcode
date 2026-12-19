@@ -94,6 +94,8 @@ WorkBuddy 通常会继续追问：小程序面向哪些用户、第一版要解�
 
 这种方案的可控性更强，但需要自己开发后端接口、设计数据库、配置 HTTPS 和服务器域名，并负责部署、监控和维护。对第一次做小程序的人来说，成本通常更高。
 
+如果选择自建后端接口与数据库，国内开发者推荐按生态二选一：① 已有云账号或老用户续费/新购，优先查看 <a href="/go/aliyun" rel="nofollow sponsored" target="_blank">阿里云轻量与 ECS 云服务器特惠专区</a>（新老用户均可享活动价，性价比极高）；② 希望和微信生态同地域低延迟互联，可直接选购 <a href="/go/tencent" rel="nofollow sponsored" target="_blank">腾讯云轻量应用服务器特惠入口</a>（一键预装 Node.js/Docker）。
+
 ### 先开发一个最小可用版本
 
 方案确认后，就可以让 WorkBuddy 开始开发。
@@ -224,5 +226,7 @@ WorkBuddy 通常会继续追问：小程序面向哪些用户、第一版要解�
 [下一篇文章](/articles/workbuddy-mini-program-launch/)，我们将继续往下走：把小程序放到手机上进行真机测试，上传代码并设置体验版，最后完成审核和发布上线。
 
 你最想用 WorkBuddy 做一个什么样的小程序？是记账、打卡，还是一个专属于自己的效率工具？
+
+如果是首次独立开发前后端接口，想系统补齐 Node.js 与小程序实战，可点击查看 <a href="/go/udemy" rel="nofollow sponsored" target="_blank">Udemy 全栈开发高分实战课</a>（趁折扣入手更划算）。
 
 ---

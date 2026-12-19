@@ -67,6 +67,8 @@ coverAlt: "傍晚城市露台上身穿紫色裙装的成熟女性，AI数字人�
 
 D-ID曾作为备用方向，DreamFace、CapCut等也进入过候选清单。它们仍属于待比较候选，这次没有同条件成片可供判断。表里的注册与额度情况，也仅对应我们的测试账号和测试时点。
 
+如果你不想折腾本地环境、希望快速用文本或口播素材生成带字幕的成品短视频，可以先按月体验 <a href="/go/invideo" rel="nofollow sponsored" target="_blank">InVideo AI 视频生成平台</a>（支持按月灵活试用，模板和配音一站搞定）。
+
 ![Hedra在测试账户没有积分时弹出的升级提示](/media/ai-talking-avatar/01-hedra-credit-block.jpg)
 
 *图1：Hedra当时在生成环节要求升级。完成注册，并不等于已经获得可用试用额度。截图中的价格是当时页面内容。*
@@ -148,6 +150,8 @@ D-ID曾作为备用方向，DreamFace、CapCut等也进入过候选清单。它�
 下载时也有一个小插曲：自动点击下载没有立即触发保存，后续在本地下载目录取得了完整音频并核对为62.24秒。遇到类似情况，先确认文件是否已经落在下载目录，再核对大小、时长和内容，避免把旧音频误当作新版本上传。
 
 长期固定角色音色，可以继续研究“先声音设计，再用已认可样本作参考”的方法。[官方文档提供了相应流程](https://github.com/QwenLM/Qwen3-TTS#voice-design-then-clone)。本次一分钟配音使用Voice Design，参考音色模式尚未成功；长期音色一致性还需单独验证，每次重新设计的声音可能变化。
+
+数字人是否“一眼假”，核心取决于配音的情绪与停顿。中文口播优先推荐用 <a href="/go/fishaudio" rel="nofollow sponsored" target="_blank">Fish Audio 语音克隆</a> 生成自然中文音色；如果是英文或出海多语种项目，建议用 <a href="/go/elevenlabs" rel="nofollow sponsored" target="_blank">ElevenLabs 语音工作室</a> 导出 WAV 驱动音频，成片质感提升最明显。
 
 <a id="quota"></a>
 

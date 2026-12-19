@@ -116,6 +116,8 @@ TTS 方案包括 Edge TTS、OpenAI TTS、Azure TTS、Fish TTS、SiliconFlow Fish
 
 它更像一个视频本地化流水线。先把字幕切好、翻好、对齐好，如果你还想继续做中文版视频，再把配音和合成接上。
 
+如果你需要把长视频自动拆成竖屏短视频高光并自带高准确率字幕，不必全靠本地脚本手调：可以直接用 <a href="/go/opusclip" rel="nofollow sponsored" target="_blank">OpusClip AI 切片工具</a> 提取高光片段，再结合本文脚本做精细样式微调，后期效率能提升数倍。
+
 ## 怎么用，把项目交给 Agent
 
 直接将下面内容交给你的 Agent，让它来进行安装配置：
@@ -156,6 +158,8 @@ https://github.com/Huanshere/VideoLingo
 - **想给视频加中文字幕的创作者**
 
 如果不想长期订阅 Rask、HeyGen 这类 SaaS，又愿意自己部署一次，VideoLingo 这种开源方案就值得试。
+
+如果只是想给口播或自媒体视频快速加上高完播率动态高亮字幕，推荐直接用 <a href="/go/submagic" rel="nofollow sponsored" target="_blank">Submagic 动态字幕工具</a> 一键出片；需要从脚本直接生成配音+画面+字幕成片，则可先按月体验 <a href="/go/invideo" rel="nofollow sponsored" target="_blank">InVideo AI</a>。
 
 **低配电脑也能跑通**，是我觉得这次最有价值的地方。高配机器跑得更快，旧电脑跑得更慢，但门槛没有想象中那么高。
 

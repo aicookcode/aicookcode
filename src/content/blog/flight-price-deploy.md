@@ -377,6 +377,8 @@ journalctl -u demo-backend -f
 
 ![systemd 后台服务状态](/media/flight-price-deploy/image-07.png)
 
+让监控或比价后端服务 7×24 小时稳定运行可按预算三选一：① 预算敏感跑轻量定时任务与 API，首选 <a href="/go/racknerd" rel="nofollow sponsored" target="_blank">RackNerd 特价 KVM VPS</a>；② 不想折腾 Linux 运维，直接用 <a href="/go/railway" rel="nofollow sponsored" target="_blank">Railway</a> 托管服务（新客 $20 试用）；③ 需要多机房高配生产节点，可通过 <a href="/go/vultr" rel="nofollow sponsored" target="_blank">Vultr 专属入口</a> 绑卡领 $300 30 天测试额度。
+
 ## 后续发布怎么做
 
 如果项目后面还有更新，发布流程通常就是这一套：
@@ -410,6 +412,8 @@ sudo systemctl reload nginx
 如果代理返回 502，先确认后端能从本机访问，再检查代理目标；如果返回 404，确认路径有没有被代理重写。状态码不同，对应的排查方向也不同，不能只靠刷新页面判断。
 
 服务重启后还应再跑一次健康检查，并检查 `systemctl status demo-backend`。准备日常使用时，将正式域名、HTTPS 和前端 API 基址一并核对；文中的公网 IP 与端口用于说明链路，不等于已经完成正式域名部署。
+
+如果后端还涉及机票抓取或外部网页数据采集，数据中心固定 IP 极易触发风控拦截。建议按需求接入：① 解决出口 IP 轮换与验证码，直接接入 <a href="/go/scraperapi" rel="nofollow sponsored" target="_blank">ScraperAPI</a>；② 想把动态网页一键转为干净 Markdown/JSON 喂给脚本或大模型，强烈推荐 <a href="/go/firecrawl" rel="nofollow sponsored" target="_blank">Firecrawl API</a>；③ 想直接复用现成采集脚本，可去 <a href="/go/apify" rel="nofollow sponsored" target="_blank">Apify 爬虫市场</a> 检索现成 Actor。
 
 还不清楚进程和端口关系时，可以先运行 [Node.js 最小 HTTP 服务](/articles/node-service-runtime/)；模型密钥和部署变量参考 [环境变量边界](/articles/environment-variables/)。
 
