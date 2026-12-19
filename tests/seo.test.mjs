@@ -47,7 +47,8 @@ test('sitemap contains exactly the canonical public HTML pages and truthful prio
     assert.match(entry ?? '', /<lastmod>2026-10-27(?:T00:00:00\.000Z)?<\/lastmod>/);
     const html = page(`/articles/${slug}/`);
     assert.match(html, /"dateModified":"2026-10-27T00:00:00\.000Z"/);
-    assert.match(html, /内容更新：/);
+    assert.match(html, /<meta property="article:modified_time" content="2026-10-27T00:00:00\.000Z"/);
+    assert.doesNotMatch(html, /内容更新：/);
   }
   for (const tag of ['Nginx', '微信小程序', '后端', '阿里云', 'Vibe Coding', '小程序发布']) {
     assert.ok(!existsSync(new URL(`tags/${tag}/index.html`, root)));

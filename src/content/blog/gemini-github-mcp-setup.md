@@ -1,16 +1,17 @@
 ---
 visible: true
-title: "Gemini 本地开发额度不够用？手把手教你在网页端直连 GitHub 干活"
-seoTitle: "Gemini 网页端直连 GitHub MCP 教程：OAuth App 配置与双份额度实战"
-technical: true
-description: "花一份订阅钱，多一份独立开发额度，直接帮你改代码、提交项目。"
-pubDate: 2026-12-18T00:00:00+08:00
-category: "GitHub 实践"
-tags: ["Gemini", "GitHub MCP", "OAuth App", "AI 编程"]
-cover: "/media/gemini-github-mcp-setup/cover.jpg"
-coverAlt: "Gemini 网页端直连 GitHub 示意图：左侧网页端小屋里的机器人通过木桥与轨道连接右侧 GitHub 树屋"
-featured: false
 draft: false
+title: "Gemini 网页端直连 GitHub MCP 教程：OAuth App 配置与读写实战"
+seoTitle: "Gemini 网页端直连 GitHub MCP 教程：OAuth 配置与双份额度实战"
+technical: true
+description: "手把手教你通过自定义 GitHub MCP 与 OAuth App 打通 Gemini 网页端，突破官方连接器只读限制，跑通仓库读写、建分支与提 PR 全流程，附常见报错排查与双份额度实战方案。"
+pubDate: 2026-12-18T00:00:00+08:00
+updatedDate: 2026-12-19T00:00:00+08:00
+category: "GitHub 实践"
+tags: ["Gemini", "GitHub MCP", "OAuth App", "Antigravity", "AI 编程"]
+cover: "/media/gemini-github-mcp-setup/cover.jpg"
+coverAlt: "Gemini 网页端通过自定义 GitHub MCP 直连 GitHub 示意图：左侧网页端小屋里的机器人通过木桥与轨道连接右侧 GitHub 树屋"
+featured: false
 ---
 
 最近 Gemini 的大模型能力越来越能打，我也没忍住，直接开通了 Gemini Pro，确实物美价廉。
@@ -43,7 +44,7 @@ draft: false
 
 只当代码阅读器的话，自带开关够用。但想让网页端额度和 Antigravity 一样真正干活，远远不够。
 
-## 二、核心方案：自定义 MCP + OAuth 授权
+## 二、核心方案：自定义 GitHub MCP + OAuth App 授权
 
 整体思路其实很简单，就两点：
 
@@ -110,7 +111,7 @@ https://api.githubcopilot.com/mcp/
 
 *图：授权完成后，自定义连接器会同步完整的 GitHub 读写工具列表。*
 
-## 三、连上之后有多爽？验证一下权限
+## 三、GitHub MCP 读写权限验证与双份额度实战
 
 授权完成后，我直接在网页端测了一轮权限：
 
