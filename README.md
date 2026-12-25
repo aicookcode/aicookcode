@@ -29,7 +29,6 @@ Production sites are backed by an automated multi-site monitoring and site-audit
 - **[local-tts-lab](https://github.com/aicookcode/local-tts-lab)** — Local Windows CPU text-to-speech experimentation lab (Python).
 - **[ui-assets-skill](https://github.com/aicookcode/ui-assets-skill)** — Python skill for organizing and automating reusable UI asset workflows.
 - **[wechat-layout-studio](https://github.com/aicookcode/wechat-layout-studio)** — Lightweight local layout workbench for WeChat articles (JavaScript).
-- **[cbbtc-race-bot](https://github.com/aicookcode/cbbtc-race-bot)** — Live 24-hour cbBTC strategy bot built in TypeScript for the make.fun competition.
 - **[boss-apply-skill](https://github.com/aicookcode/boss-apply-skill)** — Workflow automation skill built in JavaScript.
 
 ### Contact
@@ -63,7 +62,6 @@ Production sites are backed by an automated multi-site monitoring and site-audit
 - **[local-tts-lab](https://github.com/aicookcode/local-tts-lab)**：Windows CPU 本地语音合成实验工具（Python）。
 - **[ui-assets-skill](https://github.com/aicookcode/ui-assets-skill)**：可复用 UI 资产整理与自动化工作流技能（Python）。
 - **[wechat-layout-studio](https://github.com/aicookcode/wechat-layout-studio)**：轻量本地公众号文章排版工作台（JavaScript）。
-- **[cbbtc-race-bot](https://github.com/aicookcode/cbbtc-race-bot)**：TypeScript 编写的 24 小时 cbBTC 实盘策略竞赛机器人。
 - **[boss-apply-skill](https://github.com/aicookcode/boss-apply-skill)**：JavaScript 编写的工作流自动化技能。
 
 ### 联系方式
